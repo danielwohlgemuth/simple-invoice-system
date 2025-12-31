@@ -17,7 +17,7 @@ build_frontend:
   #       - frontend/**/*
   script:
     - cd frontend
-    # - docker pull ghcr.io/cirruslabs/flutter:3.38.5 || true
+    - docker pull ghcr.io/cirruslabs/flutter:3.38.5 || true
     - docker pull nginx:1.29.4-alpine || true
     - docker build --tag frontend .
     - docker save --output frontend.tar frontend
