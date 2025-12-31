@@ -1,0 +1,26 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build_frontend:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - frontend/**/*
+  script:
+    - echo "This job builds the frontend."
+
+test_frontend:
+  stage: test
+  needs: [build_frontend]
+  script:
+    - echo "This job tests the frontend."
+
+deploy_frontend:
+  stage: deploy
+  needs: [test_frontend]
+  script:
+    - echo "This job deploys the frontend."
+  environment: production
