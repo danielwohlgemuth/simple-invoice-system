@@ -35,7 +35,7 @@ docker exec -it gitlab cat /etc/gitlab/initial_root_password
 
 ### Set up runner
 
-1. Click on Admin in the top right corner.
+1. In GitLab, click on Admin in the top right corner.
 2. Go to CI/CD -> Runners.
 3. Click Create instance runner.
 4. Select Run untagged jobs.
@@ -55,4 +55,31 @@ docker exec -it gitlab-runner gitlab-runner register \
   --executor "docker" \
   --docker-image ubuntu:noble-20251013 \
   --description "docker-runner"
+```
+
+### Add SSH key
+
+1. In GitLab, click on User in the top right corner.
+2. Go to SSH Keys.
+3. Click Add new key.
+4. Copy the public key. On macOS, use:
+```bash
+tr -d '\n' < ~/.ssh/id_ed25519.pub | pbcopy
+```
+5. Paste the public key into the key field.
+6. Click Add key.
+
+### Set up repository
+
+1. In GitLab, click the + button in the top left corner.
+2. Select New project/repository.
+3. Select Create blank project.
+4. Set the project name to `simple-invoice-system`.
+5. Select a project namespace.
+6. Deselect Initialize repository with a README.
+7. Click Create project.
+8. Add the remote repository:
+```bash
+git remote add origin git@gitlab.example.com:root/simple-invoice-system.git
+git push --set-upstream origin --all
 ```
