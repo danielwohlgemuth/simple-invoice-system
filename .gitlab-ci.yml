@@ -16,6 +16,7 @@ build_frontend:
       changes:
         - frontend/**/*
   script:
+    - unset DOCKER_HOST
     - cd frontend
     - docker build --tag frontend .
     - docker save --output frontend.tar frontend
