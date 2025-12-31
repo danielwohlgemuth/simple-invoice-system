@@ -3,6 +3,7 @@
 ## Requirements
 
 - [Docker](https://docs.docker.com/get-started/get-docker/)
+- [Flutter](https://docs.flutter.dev/get-started/quick)
 
 ## GitLab Setup
 
