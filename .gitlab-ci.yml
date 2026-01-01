@@ -17,7 +17,7 @@ build_frontend:
         - frontend/**/*
   script:
     - cd frontend
-    - docker build --tag frontend .
+    - docker build --tag frontend --file dockerfiles/Dockerfile .
     - docker save --output build/frontend.tar frontend
   artifacts:
     paths:
@@ -46,7 +46,7 @@ build_backend:
         - backend/**/*
   script:
     - cd backend
-    - docker build --tag backend .
+    - docker build --tag backend --file dockerfiles/Dockerfile .
     - docker save --output build/server backend
   artifacts:
     paths:
