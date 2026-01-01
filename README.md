@@ -45,15 +45,13 @@ flowchart LR
     Backend -- Connect to --> MariaDB([MariaDB])
 
     subgraph GitLab [GitLab]
-    BuildFrontend[Build] --> TestFrontend[Run Tests]
-    TestFrontend --> PublishFrontend[Publish Docker Image]
+    BuildFrontend[Build Frontend] --> TestFrontend[Run Tests]
 
-    BuildBackend[Build] --> TestBackend[Run Tests]
-    TestBackend --> PublishBackend[Publish Docker Image]
+    BuildBackend[Build Backend] --> TestBackend[Run Tests]
     end
 
-    PublishFrontend -- Move image --> Frontend
-    PublishBackend -- Move image --> Backend
+    TestFrontend -- Move image --> Frontend
+    TestBackend -- Move image --> Backend
 ```
 
 ## Setup
