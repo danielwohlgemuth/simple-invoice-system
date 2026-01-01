@@ -1,3 +1,2 @@
 #!/bin/bash
-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-docker build --file $SCRIPT_DIR/../dockerfiles/test.Dockerfile $SCRIPT_DIR/..
+flutter test
