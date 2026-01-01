@@ -11,23 +11,18 @@ build_frontend:
   variables:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
-  # rules:
-  #   - if: '$CI_COMMIT_BRANCH == "main"'
-  #     changes:
-  #       - frontend/**/*
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - frontend/**/*
   script:
     - cd frontend
-    # - docker pull ghcr.io/cirruslabs/flutter:3.38.5 || true
-    - docker pull nginx:1.29.4-alpine || true
     - docker build --tag frontend .
     - docker save --output frontend.tar frontend
   artifacts:
     paths:
       - frontend/frontend.tar
     expire_in: 1 week
-  cache:
-    paths:
-      - /var/lib/docker
 
 test_frontend:
   stage: test

@@ -53,7 +53,8 @@ docker exec -it gitlab-runner gitlab-runner register \
   --url https://gitlab.example.com/ \
   --tls-ca-file /etc/gitlab-runner/gitlab-cert.crt \
   --executor "docker" \
-  --docker-image ubuntu:noble-20251013 \
+  --docker-image docker:29.1.3-cli \
+  --docker-privileged \
   --description "docker-runner"
 ```
 
