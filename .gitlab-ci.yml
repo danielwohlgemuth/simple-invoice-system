@@ -18,14 +18,15 @@ build_frontend:
   script:
     - cd frontend
     - docker build --tag frontend .
-    - docker save --output frontend.tar frontend
+    - docker save --output build/frontend.tar frontend
   artifacts:
     paths:
-      - frontend/frontend.tar
+      - frontend/build/frontend.tar
     expire_in: 1 week
 
 test_frontend:
   stage: test
   needs: [build_frontend]
   script:
-    - echo "This job tests the frontend."
+    - cd frontend
+    - docker build --file test.Dockerfile .
