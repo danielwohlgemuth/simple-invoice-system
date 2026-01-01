@@ -8,4 +8,4 @@ fi
 
 unzip $1 -d $(dirname $1)
 
-docker load --input $(dirname $1)/frontend/build/frontend.tar
+docker load --input $(dirname $1)/backend/build/server
