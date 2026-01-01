@@ -30,3 +30,32 @@ test_frontend:
   script:
     - cd frontend
     - docker build --file test.Dockerfile .
+
+build_backend:
+  stage: build
+  image: docker:29.1.3-cli
+  services:
+    - name: docker:29.1.3-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - backend/**/*
+  script:
+    - cd backend
+    - docker build --tag backend .
+    - docker save --output build/server backend
+  artifacts:
+    paths:
+      - backend/build/server
+    expire_in: 1 week
+
+test_backend:
+  stage: test
+  needs: [build_backend]
+  script:
+    - cd backend
+    - docker build --file test.Dockerfile .
