@@ -1,5 +1,9 @@
 FROM ghcr.io/cirruslabs/flutter:3.38.5 AS builder
 WORKDIR /app
+
+COPY pubspec.* ./
+RUN flutter pub get
+
 COPY . /app
 RUN flutter build web
 
