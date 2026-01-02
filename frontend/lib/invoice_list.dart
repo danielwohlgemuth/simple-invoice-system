@@ -1,6 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/invoice_detail.dart';
 
+class Invoice {
+  final String company;
+  final String invoiceNumber;
+
+  const Invoice({
+    required this.company,
+    required this.invoiceNumber,
+  });
+}
+
 class InvoiceListPage extends StatefulWidget {
   const InvoiceListPage({super.key});
 
@@ -9,6 +19,11 @@ class InvoiceListPage extends StatefulWidget {
 }
 
 class _InvoiceListPageState extends State<InvoiceListPage> {
+  final List<Invoice> invoices = const [
+    Invoice(company: 'ACME', invoiceNumber: '001-003-0000001'),
+    Invoice(company: 'Enterprise', invoiceNumber: '001-001-0000002'),
+    Invoice(company: 'ACME', invoiceNumber: '001-003-0000003'),
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -16,30 +31,36 @@ class _InvoiceListPageState extends State<InvoiceListPage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Invoice List'),
       ),
-      body: Center(
-        child: DataTable(
-          columns: const <DataColumn>[
-            DataColumn(
-              label: Expanded(
-                child: Text('Name', style: TextStyle(fontStyle: FontStyle.italic)),
+      body: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          DataTable(
+            columns: const <DataColumn>[
+              DataColumn(
+                label: Expanded(
+                  child: Text('Company'),
+                ),
               ),
-            ),
-            DataColumn(
-              label: Expanded(
-                child: Text('Age', style: TextStyle(fontStyle: FontStyle.italic)),
+              DataColumn(
+                label: Expanded(
+                  child: Text('Invoice Number'),
+                ),
               ),
-            ),
-            DataColumn(
-              label: Expanded(
-                child: Text('Detail', style: TextStyle(fontStyle: FontStyle.italic)),
+              DataColumn(
+                label: Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('Detail'),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ],
-          rows: <DataRow>[
-            DataRow(
+            ],
+            rows: invoices.map((invoice) => DataRow(
               cells: <DataCell>[
-                DataCell(Text('Sarah')),
-                DataCell(Text('19')),
+                DataCell(Text(invoice.company)),
+                DataCell(Text(invoice.invoiceNumber)),
                 DataCell(ElevatedButton(onPressed: () {
                   Navigator.push(
                     context,
@@ -47,25 +68,16 @@ class _InvoiceListPageState extends State<InvoiceListPage> {
                       builder: (context) => const InvoiceDetailPage(),
                     ),
                   );
-                }, child: Text('Detail'))),
+                }, child: const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text('View'),
+                  ],
+                ))),
               ],
-            ),
-            DataRow(
-              cells: <DataCell>[
-                DataCell(Text('Janine')),
-                DataCell(Text('43')),
-                DataCell(Text('Professor')),
-              ],
-            ),
-            DataRow(
-              cells: <DataCell>[
-                DataCell(Text('William')),
-                DataCell(Text('27')),
-                DataCell(Text('Associate Professor')),
-              ],
-            ),
-          ],
-        ),
+            )).toList(),
+          ),
+        ],
       ),
     );
   }
