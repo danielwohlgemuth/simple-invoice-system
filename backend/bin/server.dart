@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart';
 import 'package:shelf_router/shelf_router.dart';
-import 'package:backend/api.dart';
+import 'package:backend/endpoints/api.dart';
 
 final _router = Router()
   ..mount('/api', Api().router.call);

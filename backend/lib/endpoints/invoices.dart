@@ -1,12 +1,12 @@
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
-class InvoiceService {
+class Invoice {
   Router get router {
     final router = Router();
 
-    router.get('/', getInvoiceList);
-    router.get('/<id>', getInvoiceDetail);
+    router.get('/invoices', getInvoiceList);
+    router.get('/invoices/<id>', getInvoiceDetail);
 
     return router;
   }

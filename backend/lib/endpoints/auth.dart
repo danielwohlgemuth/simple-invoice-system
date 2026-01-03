@@ -4,11 +4,11 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 import 'package:backend/data/login.dart';
 
-class LoginService {
+class Auth {
   Router get router {
     final router = Router();
 
-    router.post('/', login);
+    router.post('/login', login);
 
     return router;
   }
