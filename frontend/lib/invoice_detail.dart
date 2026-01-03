@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/invoice_service.dart';
 
-class InvoiceDetailPage extends StatefulWidget {
-  const InvoiceDetailPage({super.key, required this.invoiceNumber});
+class InvoiceDetailScreen extends StatefulWidget {
+  const InvoiceDetailScreen({super.key, required this.invoiceNumber});
 
   final String invoiceNumber;
 
   @override
-  State<InvoiceDetailPage> createState() => _InvoiceDetailPageState();
+  State<InvoiceDetailScreen> createState() => _InvoiceDetailScreenState();
 }
 
-class _InvoiceDetailPageState extends State<InvoiceDetailPage> {
+class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   Invoice? invoice;
   bool isLoading = true;
 

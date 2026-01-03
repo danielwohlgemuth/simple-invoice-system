@@ -12,15 +12,15 @@ final GoRouter _router = GoRouter(
   routes: <RouteBase>[
     GoRoute(
       path: '/',
-      builder: (context, state) => const LoginPage(),
+      builder: (context, state) => const LoginScreen(),
       routes: <RouteBase>[
         GoRoute(
           path: 'invoices',
-          builder: (context, state) => const InvoiceListPage(),
+          builder: (context, state) => const InvoiceListScreen(),
           routes: <RouteBase>[
             GoRoute(
               path: ':invoiceNumber',
-              builder: (context, state) => InvoiceDetailPage(invoiceNumber: state.pathParameters['invoiceNumber']!),
+              builder: (context, state) => InvoiceDetailScreen(invoiceNumber: state.pathParameters['invoiceNumber']!),
             )
           ]
         ),

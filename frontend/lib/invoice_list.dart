@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:frontend/invoice_service.dart';
 import 'package:go_router/go_router.dart';
 
-class InvoiceListPage extends StatefulWidget {
-  const InvoiceListPage({super.key});
+class InvoiceListScreen extends StatefulWidget {
+  const InvoiceListScreen({super.key});
 
   @override
-  State<InvoiceListPage> createState() => _InvoiceListPageState();
+  State<InvoiceListScreen> createState() => _InvoiceListScreenState();
 }
 
-class _InvoiceListPageState extends State<InvoiceListPage> {
+class _InvoiceListScreenState extends State<InvoiceListScreen> {
   List<Invoice> invoices = [];
   bool isLoading = true;
 
