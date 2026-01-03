@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/invoice_list.dart';
-import 'package:frontend/login_service.dart';
+import 'package:frontend/widgets/login_service.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginScreen extends StatefulWidget {

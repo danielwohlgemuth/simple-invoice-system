@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/invoice_detail.dart';
-import 'package:frontend/invoice_list.dart';
-import 'package:frontend/login.dart';
+import 'package:frontend/screens/invoice_detail.dart';
+import 'package:frontend/screens/invoice_list.dart';
+import 'package:frontend/screens/login.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {

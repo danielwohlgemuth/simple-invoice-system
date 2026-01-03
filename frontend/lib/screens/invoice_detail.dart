@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/invoice_service.dart';
+import 'package:frontend/widgets/invoice_service.dart';
+import 'package:frontend/data/invoice.dart';
 
 class InvoiceDetailScreen extends StatefulWidget {
   const InvoiceDetailScreen({super.key, required this.invoiceNumber});

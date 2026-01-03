@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/invoice_service.dart';
+import 'package:frontend/data/invoice.dart';
+import 'package:frontend/widgets/invoice_service.dart';
 import 'package:go_router/go_router.dart';
 
 class InvoiceListScreen extends StatefulWidget {
