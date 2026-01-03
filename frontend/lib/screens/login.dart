@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/widgets/login_service.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -27,6 +28,8 @@ class _LoginScreenState extends State<LoginScreen> {
     final success = await _loginService.login(email, password);
 
     if (success && mounted) {
+      final prefs = SharedPreferencesAsync();
+      prefs.setBool('isLoggedIn', true);
       context.go('/invoices');
     }
 

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/widgets/invoice_service.dart';
 import 'package:frontend/data/invoice.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class InvoiceDetailScreen extends StatefulWidget {
   const InvoiceDetailScreen({super.key, required this.invoiceNumber});
@@ -29,12 +31,21 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
     });
   }
 
+  void _handleLogout() {
+    final prefs = SharedPreferencesAsync();
+    prefs.setBool('isLoggedIn', false);
+    context.go('/');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Invoice Detail'),
+        actions: [
+          IconButton(onPressed: _handleLogout, icon: const Icon(Icons.logout)),
+        ],
       ),
       body: Center(
         child: isLoading ? CircularProgressIndicator() : Column(
