@@ -23,6 +23,11 @@ class InvoiceService {
   static Future<Invoice?> getInvoice(String invoiceNumber) async {
     await Future.delayed(const Duration(milliseconds: 500));
 
-    return const Invoice(company: 'ACME', invoiceNumber: '001-003-0000001');
+    for (var invoice in await getInvoices()) {
+      if (invoice.invoiceNumber == invoiceNumber) {
+        return invoice;
+      }
+    };
+    return null;
   }
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/invoice_detail.dart';
 import 'package:frontend/invoice_service.dart';
+import 'package:go_router/go_router.dart';
 
 class InvoiceListPage extends StatefulWidget {
   const InvoiceListPage({super.key});
@@ -28,12 +28,7 @@ class _InvoiceListPageState extends State<InvoiceListPage> {
   }
 
   void _handleViewDetail(String invoiceNumber) {
-    Navigator.push(
-      context,
-      MaterialPageRoute<void>(
-        builder: (context) => InvoiceDetailPage(invoiceNumber: invoiceNumber),
-      ),
-    );
+    context.go('/invoices/$invoiceNumber');
   }
 
   @override

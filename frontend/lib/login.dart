@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/invoice_list.dart';
 import 'package:frontend/login_service.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -20,8 +21,6 @@ class _LoginPageState extends State<LoginPage> {
     final email = _emailController.text;
     final password = _passwordController.text;
 
-    debugPrint('Login: $email, $password');
-
     setState(() {
       isLoading = true;
     });
@@ -29,12 +28,7 @@ class _LoginPageState extends State<LoginPage> {
     final success = await _loginService.login(email, password);
 
     if (success && mounted) {
-      Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (context) => const InvoiceListPage(),
-        ),
-      );
+      context.go('/invoices');
     }
 
     setState(() {
