@@ -8,7 +8,7 @@ class Api {
     final router = Router();
 
     router.mount('/', Auth().router.call);
-    router.mount('/', Invoice().router.call);
+    router.mount('/', Invoices().router.call);
 
     return router;
   }

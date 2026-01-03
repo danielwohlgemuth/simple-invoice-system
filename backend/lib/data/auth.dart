@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:backend/data/base_response.dart';
+import 'package:backend/data/json_exception.dart';
 
 class LoginRequest {
   final String email;
@@ -9,11 +10,15 @@ class LoginRequest {
   LoginRequest({required this.email, required this.password});
 
   factory LoginRequest.fromJsonString(String json) {
-    Map<String, dynamic> jsonMap = jsonDecode(json);
-    return LoginRequest(
-      email: jsonMap['email'] as String,
-      password: jsonMap['password'] as String,
-    );
+    try {
+      Map<String, dynamic> jsonMap = jsonDecode(json);
+      return LoginRequest(
+        email: jsonMap['email'] as String,
+        password: jsonMap['password'] as String,
+      );
+    } catch (e) {
+      throw JsonException('Invalid JSON');
+    }
   }
 }
 

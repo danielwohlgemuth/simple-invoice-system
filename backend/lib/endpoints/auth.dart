@@ -20,7 +20,7 @@ class Auth {
       return Response.ok(response.toString(), headers: {'Content-Type': 'application/json'});
     }
 
-    final response = LoginResponse(success: false, message: 'Invalid credentials');
+    final response = LoginResponse(message: 'Invalid credentials');
     return Response.badRequest(body: response.toString(), headers: {'Content-Type': 'application/json'});
   }
 }
