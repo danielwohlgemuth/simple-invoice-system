@@ -49,7 +49,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'Simple Invoice System',
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: .fromSeed(seedColor: Colors.indigo),
       ),
       routerConfig: _router,
     );
