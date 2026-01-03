@@ -1,13 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/invoice_service.dart';
 
 class InvoiceDetailPage extends StatefulWidget {
-  const InvoiceDetailPage({super.key});
+  const InvoiceDetailPage({super.key, required this.invoiceNumber});
+
+  final String invoiceNumber;
 
   @override
   State<InvoiceDetailPage> createState() => _InvoiceDetailPageState();
 }
 
 class _InvoiceDetailPageState extends State<InvoiceDetailPage> {
+  Invoice? invoice;
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadInvoices();
+  }
+
+  Future<void> _loadInvoices() async {
+    final loadedInvoice = await InvoiceService.getInvoice(widget.invoiceNumber);
+    setState(() {
+      invoice = loadedInvoice;
+      isLoading = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -16,10 +36,14 @@ class _InvoiceDetailPageState extends State<InvoiceDetailPage> {
         title: const Text('Invoice Detail'),
       ),
       body: Center(
-        child: Column(
+        child: isLoading ? CircularProgressIndicator() : Column(
           children: [
-            Text('Sarah'),
-            Text('19'),
+            if (invoice == null) Text('Invoice not found')
+            else
+              ...[
+                Text(invoice!.company),
+                Text(invoice!.invoiceNumber),
+              ]
           ],
         ),
       ),

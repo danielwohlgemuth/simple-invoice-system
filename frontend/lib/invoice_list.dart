@@ -1,15 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/invoice_detail.dart';
-
-class Invoice {
-  final String company;
-  final String invoiceNumber;
-
-  const Invoice({
-    required this.company,
-    required this.invoiceNumber,
-  });
-}
+import 'package:frontend/invoice_service.dart';
 
 class InvoiceListPage extends StatefulWidget {
   const InvoiceListPage({super.key});
@@ -19,11 +10,32 @@ class InvoiceListPage extends StatefulWidget {
 }
 
 class _InvoiceListPageState extends State<InvoiceListPage> {
-  final List<Invoice> invoices = const [
-    Invoice(company: 'ACME', invoiceNumber: '001-003-0000001'),
-    Invoice(company: 'Enterprise', invoiceNumber: '001-001-0000002'),
-    Invoice(company: 'ACME', invoiceNumber: '001-003-0000003'),
-  ];
+  List<Invoice> invoices = [];
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadInvoices();
+  }
+
+  Future<void> _loadInvoices() async {
+    final loadedInvoices = await InvoiceService.getInvoices();
+    setState(() {
+      invoices = loadedInvoices;
+      isLoading = false;
+    });
+  }
+
+  void _handleViewDetail(String invoiceNumber) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => InvoiceDetailPage(invoiceNumber: invoiceNumber),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,9 +43,11 @@ class _InvoiceListPageState extends State<InvoiceListPage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Invoice List'),
       ),
-      body: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
+      body: isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
           DataTable(
             columns: const <DataColumn>[
               DataColumn(
@@ -61,13 +75,8 @@ class _InvoiceListPageState extends State<InvoiceListPage> {
               cells: <DataCell>[
                 DataCell(Text(invoice.company)),
                 DataCell(Text(invoice.invoiceNumber)),
-                DataCell(ElevatedButton(onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (context) => const InvoiceDetailPage(),
-                    ),
-                  );
+                DataCell(ElevatedButton(onPressed: isLoading ? null : () {
+                  _handleViewDetail(invoice.invoiceNumber);
                 }, child: const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
