@@ -8,10 +8,11 @@ class LoginRequest {
 
   LoginRequest({required this.email, required this.password});
 
-  factory LoginRequest.fromJson(Map<String, dynamic> json) {
+  factory LoginRequest.fromJsonString(String json) {
+    Map<String, dynamic> jsonMap = jsonDecode(json);
     return LoginRequest(
-      email: json['email'] as String,
-      password: json['password'] as String,
+      email: jsonMap['email'] as String,
+      password: jsonMap['password'] as String,
     );
   }
 }
@@ -21,16 +22,12 @@ class LoginResponse extends BaseResponse {
 
   LoginResponse({this.token = '', super.success = false, super.message = ''});
 
-  Map<String, dynamic> toJson() {
-    return {
+  @override
+  String toString() {
+    return jsonEncode({
       'token': token,
       'success': success,
       'message': message,
-    };
-  }
-
-  @override
-  String toString() {
-    return jsonEncode(toJson());
+    });
   }
 }

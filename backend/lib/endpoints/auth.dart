@@ -1,8 +1,6 @@
-import 'dart:convert';
-
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
-import 'package:backend/data/login.dart';
+import 'package:backend/data/auth.dart';
 
 class Auth {
   Router get router {
@@ -15,8 +13,7 @@ class Auth {
 
   Future<Response> login(Request request) async {
     final body = await request.readAsString();
-    final Map<String, dynamic> data = jsonDecode(body);
-    final LoginRequest loginRequest = LoginRequest.fromJson(data);
+    final LoginRequest loginRequest = LoginRequest.fromJsonString(body);
 
     if (loginRequest.email == 'admin' && loginRequest.password == 'admin') {
       final response = LoginResponse(token: 'token', success: true);
