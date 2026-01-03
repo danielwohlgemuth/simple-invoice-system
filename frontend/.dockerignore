@@ -2,3 +2,4 @@
 .idea/
 build/
 !build/web
+!build/frontend.tar
