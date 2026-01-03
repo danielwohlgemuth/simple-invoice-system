@@ -12,7 +12,6 @@ void main() {
 Future<String?> _redirect(BuildContext context, GoRouterState state) async {
   final prefs = SharedPreferencesAsync();
   final isLoggedIn = await prefs.getBool('isLoggedIn') ?? false;
-  debugPrint('isLoggedIn: $isLoggedIn');
   if (!isLoggedIn && state.path != '/') {
     return '/';
   }
