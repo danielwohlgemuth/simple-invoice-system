@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class InvoiceDetailScreen extends StatefulWidget {
-  const InvoiceDetailScreen({super.key, required this.invoiceNumber});
+  const InvoiceDetailScreen({super.key, required this.invoiceId});
 
-  final String invoiceNumber;
+  final String invoiceId;
 
   @override
   State<InvoiceDetailScreen> createState() => _InvoiceDetailScreenState();
@@ -24,16 +24,16 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   }
 
   Future<void> _loadInvoices() async {
-    final loadedInvoice = await InvoiceService.getInvoice(widget.invoiceNumber);
+    final loadedInvoice = await InvoiceService.getInvoice(widget.invoiceId);
     setState(() {
-      invoice = loadedInvoice;
+      invoice = loadedInvoice?.invoice;
       isLoading = false;
     });
   }
 
   void _handleLogout() {
     final prefs = SharedPreferencesAsync();
-    prefs.setBool('isLoggedIn', false);
+    prefs.setString('token', '');
     context.go('/');
   }
 
@@ -53,8 +53,9 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
             if (invoice == null) Text('Invoice not found')
             else
               ...[
-                Text(invoice!.company),
-                Text(invoice!.invoiceNumber),
+                Text('Company: ${invoice!.companyName}'),
+                Text('Invoice Number: ${invoice!.invoiceNumber}'),
+                Text('Amount: ${invoice!.amount.toString()}'),
               ]
           ],
         ),

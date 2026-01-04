@@ -11,8 +11,8 @@ void main() {
 
 Future<String?> _redirect(BuildContext context, GoRouterState state) async {
   final prefs = SharedPreferencesAsync();
-  final isLoggedIn = await prefs.getBool('isLoggedIn') ?? false;
-  if (!isLoggedIn && state.path != '/') {
+  final token = await prefs.getString('token');
+  if (token == null && state.path != '/') {
     return '/';
   }
   return null;
@@ -25,12 +25,12 @@ final GoRouter _router = GoRouter(
       builder: (context, state) => const LoginScreen(),
       routes: <RouteBase>[
         GoRoute(
-          path: 'invoices',
+          path: 'invoice',
           builder: (context, state) => const InvoiceListScreen(),
           routes: <RouteBase>[
             GoRoute(
-              path: ':invoiceNumber',
-              builder: (context, state) => InvoiceDetailScreen(invoiceNumber: state.pathParameters['invoiceNumber']!),
+              path: ':invoiceId',
+              builder: (context, state) => InvoiceDetailScreen(invoiceId: state.pathParameters['invoiceId']!),
             )
           ]
         ),

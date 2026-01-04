@@ -31,8 +31,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (loginResponse.success && mounted) {
       final prefs = SharedPreferencesAsync();
-      prefs.setBool('isLoggedIn', true);
-      context.go('/invoices');
+      prefs.setString('token', loginResponse.token);
+      context.go('/invoice');
     }
 
     setState(() {

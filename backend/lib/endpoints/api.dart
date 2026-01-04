@@ -1,13 +1,13 @@
 import 'package:shelf_router/shelf_router.dart';
 import 'package:backend/endpoints/auth.dart';
-import 'package:backend/endpoints/invoices.dart';
+import 'package:backend/endpoints/invoice.dart';
 
 class Api {
   Router get router {
     final router = Router();
 
     router.mount('/', Auth().router.call);
-    router.mount('/', Invoices().router.call);
+    router.mount('/', Invoice().router.call);
 
     return router;
   }

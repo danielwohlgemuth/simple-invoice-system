@@ -23,19 +23,22 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
 
   Future<void> _loadInvoices() async {
     final loadedInvoices = await InvoiceService.getInvoices();
+    if (!loadedInvoices.success) {
+      return;
+    }
     setState(() {
-      invoices = loadedInvoices;
+      invoices = loadedInvoices.invoices;
       isLoading = false;
     });
   }
 
-  void _handleViewDetail(String invoiceNumber) {
-    context.go('/invoices/$invoiceNumber');
+  void _handleViewDetail(String invoiceId) {
+    context.go('/invoice/$invoiceId');
   }
 
   void _handleLogout() {
     final prefs = SharedPreferencesAsync();
-    prefs.setBool('isLoggedIn', false);
+    prefs.setString('token', '');
     context.go('/');
   }
 
@@ -68,6 +71,11 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
               ),
               DataColumn(
                 label: Expanded(
+                  child: Text('Amount'),
+                ),
+              ),
+              DataColumn(
+                label: Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -79,10 +87,11 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
             ],
             rows: invoices.map((invoice) => DataRow(
               cells: <DataCell>[
-                DataCell(Text(invoice.company)),
+                DataCell(Text(invoice.companyName)),
                 DataCell(Text(invoice.invoiceNumber)),
+                DataCell(Text(invoice.amount.toString())),
                 DataCell(ElevatedButton(onPressed: isLoading ? null : () {
-                  _handleViewDetail(invoice.invoiceNumber);
+                  _handleViewDetail(invoice.invoiceId);
                 }, child: const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

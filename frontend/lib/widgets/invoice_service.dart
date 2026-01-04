@@ -1,24 +1,17 @@
 import 'package:frontend/data/invoice.dart';
 
-class InvoiceService {
-  static Future<List<Invoice>> getInvoices() async {
-    await Future.delayed(const Duration(milliseconds: 500));
+import 'package:http/http.dart';
 
-    return const [
-      Invoice(company: 'ACME', invoiceNumber: '001-003-0000001'),
-      Invoice(company: 'Enterprise', invoiceNumber: '001-001-0000002'),
-      Invoice(company: 'ACME', invoiceNumber: '001-003-0000003'),
-    ];
+final client = Client();
+
+class InvoiceService {
+  static Future<GetInvoiceListResponse> getInvoices() async {
+    final response = await client.get(Uri.parse('/api/invoice'));
+    return GetInvoiceListResponse.fromJsonString(response.body);
   }
 
-  static Future<Invoice?> getInvoice(String invoiceNumber) async {
-    await Future.delayed(const Duration(milliseconds: 500));
-
-    for (var invoice in await getInvoices()) {
-      if (invoice.invoiceNumber == invoiceNumber) {
-        return invoice;
-      }
-    };
-    return null;
+  static Future<GetInvoiceDetailResponse?> getInvoice(String invoiceId) async {
+    final response = await client.get(Uri.parse('/api/invoice/$invoiceId'));
+    return GetInvoiceDetailResponse.fromJsonString(response.body);
   }
 }

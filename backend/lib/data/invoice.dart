@@ -3,16 +3,16 @@ import 'dart:convert';
 import 'package:backend/data/base_response.dart';
 
 class Invoice {
-  final String id;
+  final String invoiceId;
   final String companyName;
   final String invoiceNumber;
   final double amount;
 
-  Invoice({required this.id, required this.companyName, required this.invoiceNumber, required this.amount});
+  Invoice({required this.invoiceId, required this.companyName, required this.invoiceNumber, required this.amount});
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
+      'invoiceId': invoiceId,
       'companyName': companyName,
       'invoiceNumber': invoiceNumber,
       'amount': amount,
@@ -41,19 +41,6 @@ class GetInvoiceListResponse extends BaseResponse {
       'success': success,
       'message': message,
     });
-  }
-}
-
-class GetInvoiceDetailRequest {
-  final String id;
-
-  GetInvoiceDetailRequest({required this.id});
-
-  factory GetInvoiceDetailRequest.fromJsonString(String json) {
-    Map<String, dynamic> jsonMap = jsonDecode(json);
-    return GetInvoiceDetailRequest(
-      id: jsonMap['id'] as String,
-    );
   }
 }
 
