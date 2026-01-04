@@ -1,6 +1,6 @@
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
-import 'package:backend/data/invoice.dart';
+import '../data/invoice.dart';
 
 class InvoiceEndpoint {
   Router get router {

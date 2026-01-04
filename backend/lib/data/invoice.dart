@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:backend/data/base_response.dart';
+import '../data/base_response.dart';
 
 class Invoice {
   final String invoiceId;

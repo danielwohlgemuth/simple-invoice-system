@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS user (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS invoice (
+    invoice_id INT AUTO_INCREMENT PRIMARY KEY,
+    company_name VARCHAR(255) NOT NULL,
+    invoice_number VARCHAR(255) NOT NULL,
+    amount DECIMAL(10, 2) NOT NULL
+);

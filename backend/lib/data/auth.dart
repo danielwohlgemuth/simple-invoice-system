@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:backend/data/base_response.dart';
-import 'package:backend/data/json_exception.dart';
+import '../data/base_response.dart';
+import '../data/json_exception.dart';
 
 class LoginRequest {
   final String email;

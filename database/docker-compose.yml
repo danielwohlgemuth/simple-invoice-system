@@ -1,0 +1,11 @@
+services:
+  database:
+    container_name: database
+    image: mariadb:12.1.2-ubi10
+    ports:
+      - "3306:3306"
+    environment:
+      - MARIADB_ROOT_PASSWORD=root
+      - MARIADB_DATABASE=invoice
+      - MARIADB_USER=user
+      - MARIADB_PASSWORD=password

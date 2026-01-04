@@ -1,32 +1,25 @@
 import 'dart:io';
 
-import 'package:shelf/shelf.dart';
-import 'package:shelf/shelf_io.dart';
-import 'package:shelf_router/shelf_router.dart';
 import 'package:backend/endpoints/api.dart';
-import 'package:backend/data/base_response.dart';
-import 'package:backend/data/json_exception.dart';
+import 'package:backend/middleware/error_handler.dart';
+import 'package:backend/services/database.dart';
+import 'package:shelf_router/shelf_router.dart';
+import 'package:shelf/shelf_io.dart';
+import 'package:shelf/shelf.dart';
 
 final _router = Router()
   ..mount('/api', Api().router.call);
 
 void main(List<String> args) async {
-  final ip = InternetAddress.anyIPv4;
+  final dbService = DatabaseService();
+  await dbService.runMigrations();
 
   final handler = Pipeline()
       .addMiddleware(logRequests())
-      .addMiddleware(createMiddleware(errorHandler: (Object error, StackTrace stackTrace) async {
-        if (error is JsonException) {
-          print('Exception: $error');
-          print('Stack trace: $stackTrace');
-          final response = BaseResponse(message: 'Invalid JSON');
-          return Response.badRequest(body: response.toString(), headers: {'Content-Type': 'application/json'});
-        } else {
-          throw error;
-        }
-      }))
+      .addMiddleware(errorHandlerMiddleware())
       .addHandler(_router.call);
 
+  final ip = InternetAddress.anyIPv4;
   final port = int.parse(Platform.environment['PORT'] ?? '8080');
   final server = await serve(handler, ip, port);
   print('Server listening on port ${server.port}');
