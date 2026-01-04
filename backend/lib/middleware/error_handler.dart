@@ -10,7 +10,7 @@ Middleware errorHandlerMiddleware() {
       final response = BaseResponse(message: 'Invalid JSON');
       return Response.badRequest(body: response.toString(), headers: {'Content-Type': 'application/json'});
     } else {
-      throw error;
+      Error.throwWithStackTrace(error, stackTrace);
     }
   });
 }
