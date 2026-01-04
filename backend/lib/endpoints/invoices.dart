@@ -13,9 +13,6 @@ class Invoices {
   }
 
   Future<Response> getInvoiceList(Request request) async {
-    final body = await request.readAsString();
-    final GetInvoiceListRequest getInvoiceListRequest = GetInvoiceListRequest.fromJsonString(body);
-
     final response = GetInvoiceListResponse(invoices: [
       Invoice(id: '1', companyName: 'Company 1', invoiceNumber: '1', amount: 100),
       Invoice(id: '2', companyName: 'Company 2', invoiceNumber: '2', amount: 200),
@@ -24,7 +21,6 @@ class Invoices {
   }
 
   Future<Response> getInvoiceDetail(Request request, String id) async {
-    final body = await request.readAsString();
     final GetInvoiceDetailRequest getInvoiceDetailRequest = GetInvoiceDetailRequest(id: id);
 
     if (getInvoiceDetailRequest.id == '1') {

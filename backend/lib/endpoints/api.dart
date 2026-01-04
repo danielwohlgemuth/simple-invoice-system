@@ -1,4 +1,3 @@
-import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 import 'package:backend/endpoints/auth.dart';
 import 'package:backend/endpoints/invoices.dart';
