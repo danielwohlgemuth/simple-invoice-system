@@ -23,9 +23,6 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
 
   Future<void> _loadInvoices() async {
     final loadedInvoices = await InvoiceService.getInvoices();
-    if (!loadedInvoices.success) {
-      return;
-    }
     setState(() {
       invoices = loadedInvoices.invoices;
       isLoading = false;
@@ -54,55 +51,60 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
       ),
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
-          : Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-          DataTable(
-            columns: const <DataColumn>[
-              DataColumn(
-                label: Expanded(
-                  child: Text('Company'),
-                ),
-              ),
-              DataColumn(
-                label: Expanded(
-                  child: Text('Invoice Number'),
-                ),
-              ),
-              DataColumn(
-                label: Expanded(
-                  child: Text('Amount'),
-                ),
-              ),
-              DataColumn(
-                label: Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('Detail'),
-                    ],
+          : Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+              DataTable(
+                columns: const <DataColumn>[
+                  DataColumn(
+                    label: Expanded(
+                      child: Text('Company', style: TextStyle(fontWeight: FontWeight.bold),),
+                    ),
                   ),
-                ),
-              ),
-            ],
-            rows: invoices.map((invoice) => DataRow(
-              cells: <DataCell>[
-                DataCell(Text(invoice.companyName)),
-                DataCell(Text(invoice.invoiceNumber)),
-                DataCell(Text(invoice.amount.toString())),
-                DataCell(ElevatedButton(onPressed: isLoading ? null : () {
-                  _handleViewDetail(invoice.invoiceId);
-                }, child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text('View'),
+                  DataColumn(
+                    label: Expanded(
+                      child: Text('Invoice Number', style: TextStyle(fontWeight: FontWeight.bold),),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Expanded(
+                      child: Text('Amount', style: TextStyle(fontWeight: FontWeight.bold),),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Expanded(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text('Detail', style: TextStyle(fontWeight: FontWeight.bold),),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+                rows: invoices.map((invoice) => DataRow(
+                  cells: <DataCell>[
+                    DataCell(Text(invoice.companyName)),
+                    DataCell(Text(invoice.invoiceNumber)),
+                    DataCell(Text(invoice.amount.toString())),
+                    DataCell(ElevatedButton(onPressed: isLoading ? null : () {
+                      _handleViewDetail(invoice.invoiceId);
+                    }, child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('View'),
+                      ],
+                    ))),
                   ],
-                ))),
+                )).toList()
+                ),
               ],
-            )).toList(),
-          ),
-        ],
-      ),
-    );
+            ),
+            if (invoices.isEmpty) const Text('No invoices found'),
+          ],
+        ),
+      );
   }
 }
