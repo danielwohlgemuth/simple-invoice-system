@@ -1,5 +1,6 @@
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
+import '../services/database.dart';
 import '../data/auth.dart';
 
 class AuthEndpoint {
@@ -15,7 +16,11 @@ class AuthEndpoint {
     final body = await request.readAsString();
     final LoginRequest loginRequest = LoginRequest.fromJsonString(body);
 
-    if (loginRequest.email == 'admin' && loginRequest.password == 'admin') {
+    final dbService = DatabaseService();
+    final conn = await dbService.connect();
+    final dbResult = await conn.query('SELECT user_id FROM user WHERE email = ? AND password = ?', [loginRequest.email, loginRequest.password]);
+
+    if (dbResult.isNotEmpty) {
       final response = LoginResponse(token: 'token', success: true);
       return Response.ok(response.toString(), headers: {'Content-Type': 'application/json'});
     }
