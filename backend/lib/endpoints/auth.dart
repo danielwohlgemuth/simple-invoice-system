@@ -21,6 +21,6 @@ class Auth {
     }
 
     final response = LoginResponse(message: 'Invalid credentials');
-    return Response.badRequest(body: response.toString(), headers: {'Content-Type': 'application/json'});
+    return Response.unauthorized(response.toString(), headers: {'Content-Type': 'application/json'});
   }
 }
