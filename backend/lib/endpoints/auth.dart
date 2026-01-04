@@ -2,7 +2,7 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 import 'package:backend/data/auth.dart';
 
-class Auth {
+class AuthEndpoint {
   Router get router {
     final router = Router();
 
