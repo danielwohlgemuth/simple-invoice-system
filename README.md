@@ -69,8 +69,10 @@ flowchart LR
   - migrations: Database migrations
   - scripts: Utility scripts
   - test: Unit tests
+
 - database
   - scripts: Database scripts
+
 - frontend
   - dockerfiles: Dockerfiles for building and testing
   - lib
@@ -78,6 +80,7 @@ flowchart LR
     - screens: Site pages
     - services: Business logic
   - test: Unit tests
+
 - gitlab: Code storage and CI/CD pipeline
 ```
 
