@@ -108,6 +108,36 @@ flowchart LR
     invoice_endpoint --> invoice_data
 ```
 
+### Frontend
+```mermaid
+flowchart LR
+    main[lib/main.dart]
+    router[lib/router.dart]
+    login[lib/screens/login.dart]
+    invoice_list[lib/screens/invoice_list.dart]
+    invoice_detail[lib/screens/invoice_detail.dart]
+    auth_service[lib/services/auth_service.dart]
+    invoice_service[lib/services/invoice_service.dart]
+    auth_data[lib/data/auth.dart]
+    invoice_data[lib/data/invoice.dart]
+    base_response[lib/data/base_response.dart]
+
+    main --> router
+    router --> login
+    router --> invoice_list
+    router --> invoice_detail
+    login --> auth_data
+    login --> auth_service
+    invoice_list --> invoice_data
+    invoice_list --> invoice_service
+    invoice_detail --> invoice_data
+    invoice_detail --> invoice_service
+    auth_service --> auth_data
+    invoice_service --> invoice_data
+    auth_data --> base_response
+    invoice_data --> base_response
+```
+
 ## Setup
 
 See [SETUP.md](SETUP.md).
