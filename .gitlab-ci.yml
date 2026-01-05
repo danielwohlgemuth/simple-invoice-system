@@ -17,7 +17,7 @@ test_frontend:
         - frontend/**/*
   script:
     - cd frontend
-    - docker build --file test.Dockerfile .
+    - docker build --file dockerfiles/test.Dockerfile .
 
 # build_frontend:
 #   stage: build
@@ -58,7 +58,7 @@ test_backend:
         - backend/**/*
   script:
     - cd backend
-    - docker build --file test.Dockerfile .
+    - docker build --file dockerfiles/test.Dockerfile .
 
 # build_backend:
 #   stage: build
