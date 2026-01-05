@@ -63,7 +63,6 @@ class GetInvoiceDetailResponse extends BaseResponse {
 
   factory GetInvoiceDetailResponse.fromJsonString(String json) {
     Map<String, dynamic> jsonMap = jsonDecode(json);
-    debugPrint(jsonMap.toString());
     return GetInvoiceDetailResponse(
       invoice: jsonMap['invoice'] != null
           ? Invoice(
