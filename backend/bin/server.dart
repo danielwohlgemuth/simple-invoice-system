@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:backend/endpoints/api.dart';
-import 'package:backend/middleware/error_handler.dart';
+import 'package:backend/middlewares/error_handler.dart';
 import 'package:backend/services/database.dart';
 import 'package:shelf_router/shelf_router.dart';
 import 'package:shelf/shelf_io.dart';
