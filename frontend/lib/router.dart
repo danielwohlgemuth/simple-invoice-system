@@ -1,0 +1,38 @@
+
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'screens/invoice_detail.dart';
+import 'screens/invoice_list.dart';
+import 'screens/login.dart';
+
+Future<String?> redirect(BuildContext context, GoRouterState state) async {
+  final prefs = await SharedPreferences.getInstance();
+  final token = prefs.getString('token');
+  if (token == null && state.path != '/') {
+    return '/';
+  }
+  return null;
+}
+
+final GoRouter router = GoRouter(
+  routes: <RouteBase>[
+    GoRoute(
+      path: '/',
+      builder: (context, state) => const LoginScreen(),
+      routes: <RouteBase>[
+        GoRoute(
+          path: 'invoice',
+          builder: (context, state) => const InvoiceListScreen(),
+          routes: <RouteBase>[
+            GoRoute(
+              path: ':invoiceId',
+              builder: (context, state) => InvoiceDetailScreen(invoiceId: state.pathParameters['invoiceId']!),
+            )
+          ]
+        ),
+      ]
+    ),
+  ],
+  redirect: redirect,
+);
