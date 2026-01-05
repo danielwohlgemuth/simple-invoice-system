@@ -1,6 +1,6 @@
+import 'auth.dart';
+import 'invoice.dart';
 import 'package:shelf_router/shelf_router.dart';
-import '../endpoints/auth.dart';
-import '../endpoints/invoice.dart';
 
 class Api {
   Router get router {

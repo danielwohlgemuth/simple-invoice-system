@@ -1,6 +1,5 @@
+import 'base_response.dart';
 import 'dart:convert';
-
-import '../data/base_response.dart';
 
 class Invoice {
   final String invoiceId;
@@ -8,7 +7,12 @@ class Invoice {
   final String invoiceNumber;
   final double amount;
 
-  Invoice({required this.invoiceId, required this.companyName, required this.invoiceNumber, required this.amount});
+  Invoice({
+    required this.invoiceId,
+    required this.companyName,
+    required this.invoiceNumber,
+    required this.amount,
+  });
 
   Map<String, dynamic> toJson() {
     return {
@@ -24,15 +28,18 @@ class GetInvoiceListRequest {
   GetInvoiceListRequest();
 
   factory GetInvoiceListRequest.fromJsonString(String json) {
-    return GetInvoiceListRequest(
-    );
+    return GetInvoiceListRequest();
   }
 }
 
 class GetInvoiceListResponse extends BaseResponse {
   final List<Invoice> invoices;
 
-  GetInvoiceListResponse({this.invoices = const [], super.success = false, super.message = ''});
+  GetInvoiceListResponse({
+    this.invoices = const [],
+    super.success = false,
+    super.message = '',
+  });
 
   @override
   String toString() {
@@ -47,7 +54,11 @@ class GetInvoiceListResponse extends BaseResponse {
 class GetInvoiceDetailResponse extends BaseResponse {
   final Invoice? invoice;
 
-  GetInvoiceDetailResponse({this.invoice, super.success = false, super.message = ''});
+  GetInvoiceDetailResponse({
+    this.invoice,
+    super.success = false,
+    super.message = '',
+  });
 
   @override
   String toString() {

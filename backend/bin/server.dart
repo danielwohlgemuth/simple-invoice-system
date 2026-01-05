@@ -7,8 +7,7 @@ import 'package:shelf_router/shelf_router.dart';
 import 'package:shelf/shelf_io.dart';
 import 'package:shelf/shelf.dart';
 
-final _router = Router()
-  ..mount('/api', Api().router.call);
+final _router = Router()..mount('/api', Api().router.call);
 
 void main(List<String> args) async {
   final dbService = DatabaseService();

@@ -1,7 +1,6 @@
-import 'dart:convert';
-
 import '../data/base_response.dart';
 import '../data/json_exception.dart';
+import 'dart:convert';
 
 class LoginRequest {
   final String email;
@@ -29,10 +28,6 @@ class LoginResponse extends BaseResponse {
 
   @override
   String toString() {
-    return jsonEncode({
-      'token': token,
-      'success': success,
-      'message': message,
-    });
+    return jsonEncode({'token': token, 'success': success, 'message': message});
   }
 }
