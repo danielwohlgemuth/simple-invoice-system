@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -27,11 +26,13 @@ final GoRouter router = GoRouter(
           routes: <RouteBase>[
             GoRoute(
               path: ':invoiceId',
-              builder: (context, state) => InvoiceDetailScreen(invoiceId: state.pathParameters['invoiceId']!),
-            )
-          ]
+              builder: (context, state) => InvoiceDetailScreen(
+                invoiceId: state.pathParameters['invoiceId']!,
+              ),
+            ),
+          ],
         ),
-      ]
+      ],
     ),
   ],
   redirect: redirect,

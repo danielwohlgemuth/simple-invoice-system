@@ -1,7 +1,6 @@
+import 'base_response.dart';
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:frontend/data/base_response.dart';
 
 class LoginRequest {
   final String email;
@@ -11,10 +10,7 @@ class LoginRequest {
 
   @override
   String toString() {
-    return jsonEncode({
-      'email': email,
-      'password': password,
-    });
+    return jsonEncode({'email': email, 'password': password});
   }
 }
 
@@ -33,9 +29,7 @@ class LoginResponse extends BaseResponse {
       );
     } catch (e, s) {
       debugPrint('LoginResponse.fromJsonString error: $e $s');
-      return LoginResponse(
-        message: 'Invalid JSON',
-      );
+      return LoginResponse(message: 'Invalid JSON');
     }
   }
 }

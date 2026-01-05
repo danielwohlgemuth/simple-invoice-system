@@ -8,9 +8,6 @@ class BaseResponse {
 
   @override
   String toString() {
-    return jsonEncode({
-      'success': success,
-      'message': message,
-    });
+    return jsonEncode({'success': success, 'message': message});
   }
 }

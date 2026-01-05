@@ -1,6 +1,6 @@
+import '../data/invoice.dart';
+import '../services/invoice.dart';
 import 'package:flutter/material.dart';
-import 'package:frontend/data/invoice.dart';
-import 'package:frontend/services/invoice.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -52,59 +52,83 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
           : Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-              DataTable(
-                columns: const <DataColumn>[
-                  DataColumn(
-                    label: Expanded(
-                      child: Text('Company', style: TextStyle(fontWeight: FontWeight.bold),),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Expanded(
-                      child: Text('Invoice Number', style: TextStyle(fontWeight: FontWeight.bold),),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Expanded(
-                      child: Text('Amount', style: TextStyle(fontWeight: FontWeight.bold),),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text('Detail', style: TextStyle(fontWeight: FontWeight.bold),),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-                rows: invoices.map((invoice) => DataRow(
-                  cells: <DataCell>[
-                    DataCell(Text(invoice.companyName)),
-                    DataCell(Text(invoice.invoiceNumber)),
-                    DataCell(Text(invoice.amount.toString())),
-                    DataCell(ElevatedButton(onPressed: isLoading ? null : () {
-                      _handleViewDetail(invoice.invoiceId);
-                    }, child: const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text('View'),
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    DataTable(
+                      columns: const <DataColumn>[
+                        DataColumn(
+                          label: Expanded(
+                            child: Text(
+                              'Company',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ),
+                        DataColumn(
+                          label: Expanded(
+                            child: Text(
+                              'Invoice Number',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ),
+                        DataColumn(
+                          label: Expanded(
+                            child: Text(
+                              'Amount',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ),
+                        DataColumn(
+                          label: Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'Detail',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ],
-                    ))),
+                      rows: invoices
+                          .map(
+                            (invoice) => DataRow(
+                              cells: <DataCell>[
+                                DataCell(Text(invoice.companyName)),
+                                DataCell(Text(invoice.invoiceNumber)),
+                                DataCell(Text(invoice.amount.toString())),
+                                DataCell(
+                                  ElevatedButton(
+                                    onPressed: isLoading
+                                        ? null
+                                        : () {
+                                            _handleViewDetail(
+                                              invoice.invoiceId,
+                                            );
+                                          },
+                                    child: const Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [Text('View')],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                          .toList(),
+                    ),
                   ],
-                )).toList()
                 ),
+                if (invoices.isEmpty) const Text('No invoices found'),
               ],
             ),
-            if (invoices.isEmpty) const Text('No invoices found'),
-          ],
-        ),
-      );
+    );
   }
 }

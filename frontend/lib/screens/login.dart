@@ -1,8 +1,8 @@
+import '../data/auth.dart';
+import '../services/auth.dart';
 import 'package:flutter/material.dart';
-import 'package:frontend/services/auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:frontend/data/auth.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -72,9 +72,13 @@ class _LoginScreenState extends State<LoginScreen> {
               ElevatedButton(
                 onPressed: isLoading ? null : _handleLogin,
                 child: isLoading
-                  ? SizedBox(width: 20, height: 20, child: CircularProgressIndicator(),)
-                  : const Text('Login'),
-                ),
+                    ? SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(),
+                      )
+                    : const Text('Login'),
+              ),
             ],
           ),
         ),

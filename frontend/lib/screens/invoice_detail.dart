@@ -1,6 +1,6 @@
+import '../data/invoice.dart';
+import '../services/invoice.dart';
 import 'package:flutter/material.dart';
-import 'package:frontend/services/invoice.dart';
-import 'package:frontend/data/invoice.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -48,17 +48,19 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
         ],
       ),
       body: Center(
-        child: isLoading ? CircularProgressIndicator() : Column(
-          children: [
-            if (invoice == null) Text('Invoice not found')
-            else
-              ...[
-                Text('Company: ${invoice!.companyName}'),
-                Text('Invoice Number: ${invoice!.invoiceNumber}'),
-                Text('Amount: ${invoice!.amount.toString()}'),
-              ]
-          ],
-        ),
+        child: isLoading
+            ? CircularProgressIndicator()
+            : Column(
+                children: [
+                  if (invoice == null)
+                    Text('Invoice not found')
+                  else ...[
+                    Text('Company: ${invoice!.companyName}'),
+                    Text('Invoice Number: ${invoice!.invoiceNumber}'),
+                    Text('Amount: ${invoice!.amount.toString()}'),
+                  ],
+                ],
+              ),
       ),
     );
   }
