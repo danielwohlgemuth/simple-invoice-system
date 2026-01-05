@@ -22,7 +22,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
   }
 
   Future<void> _loadInvoices() async {
-    final loadedInvoices = await InvoiceService.getInvoices();
+    final loadedInvoices = await InvoiceService().getInvoices();
     setState(() {
       invoices = loadedInvoices.invoices;
       isLoading = false;

@@ -24,7 +24,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   }
 
   Future<void> _loadInvoices() async {
-    final loadedInvoice = await InvoiceService.getInvoice(widget.invoiceId);
+    final loadedInvoice = await InvoiceService().getInvoice(widget.invoiceId);
     setState(() {
       invoice = loadedInvoice?.invoice;
       isLoading = false;
