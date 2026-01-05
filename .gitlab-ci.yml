@@ -1,63 +1,63 @@
 stages:
-  - build
   - test
-
-build_frontend:
-  stage: build
-  image: docker:29.1.3-cli
-  services:
-    - name: docker:29.1.3-dind
-      alias: docker
-  variables:
-    DOCKER_HOST: "tcp://docker:2375"
-    DOCKER_TLS_CERTDIR: ""
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      changes:
-        - frontend/**/*
-  script:
-    - cd frontend
-    - mkdir -p build
-    - docker build --tag frontend --file dockerfiles/Dockerfile .
-    - docker save --output build/frontend.tar frontend
-  artifacts:
-    paths:
-      - frontend/build/frontend.tar
-    expire_in: 1 week
+  - build
 
 test_frontend:
   stage: test
-  needs: [build_frontend]
   script:
     - cd frontend
     - docker build --file test.Dockerfile .
 
-build_backend:
-  stage: build
-  image: docker:29.1.3-cli
-  services:
-    - name: docker:29.1.3-dind
-      alias: docker
-  variables:
-    DOCKER_HOST: "tcp://docker:2375"
-    DOCKER_TLS_CERTDIR: ""
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      changes:
-        - backend/**/*
-  script:
-    - cd backend
-    - mkdir -p build
-    - docker build --tag backend --file dockerfiles/Dockerfile .
-    - docker save --output build/backend.tar backend
-  artifacts:
-    paths:
-      - backend/build/backend.tar
-    expire_in: 1 week
+# build_frontend:
+#   stage: build
+#   needs: [test_frontend]
+#   image: docker:29.1.3-cli
+#   services:
+#     - name: docker:29.1.3-dind
+#       alias: docker
+#   variables:
+#     DOCKER_HOST: "tcp://docker:2375"
+#     DOCKER_TLS_CERTDIR: ""
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
+#       changes:
+#         - frontend/**/*
+#   script:
+#     - cd frontend
+#     - mkdir -p build
+#     - docker build --tag frontend --file dockerfiles/Dockerfile .
+#     - docker save --output build/frontend.tar frontend
+#   artifacts:
+#     paths:
+#       - frontend/build/frontend.tar
+#     expire_in: 1 week
 
 test_backend:
   stage: test
-  needs: [build_backend]
   script:
     - cd backend
     - docker build --file test.Dockerfile .
+
+# build_backend:
+#   stage: build
+#   needs: [test_backend]
+#   image: docker:29.1.3-cli
+#   services:
+#     - name: docker:29.1.3-dind
+#       alias: docker
+#   variables:
+#     DOCKER_HOST: "tcp://docker:2375"
+#     DOCKER_TLS_CERTDIR: ""
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
+#       changes:
+#         - backend/**/*
+#   script:
+#     - cd backend
+#     - mkdir -p build
+#     - docker build --tag backend --file dockerfiles/Dockerfile .
+#     - docker save --output build/backend.tar backend
+#   artifacts:
+#     paths:
+#       - backend/build/backend.tar
+#     expire_in: 1 week
