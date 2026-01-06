@@ -11,13 +11,14 @@ test_frontend:
   variables:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
+    DOCKER_BUILDKIT: 1
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
       changes:
         - frontend/**/*
   script:
     - cd frontend
-    - docker build --file dockerfiles/test.Dockerfile .
+    - docker build --file dockerfiles/test.Dockerfile --cache-from type=local,src=/cache/frontend-test --cache-to type=local,dest=/cache/frontend-test,mode=max .
 
 build_frontend:
   stage: build
@@ -29,6 +30,7 @@ build_frontend:
   variables:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
+    DOCKER_BUILDKIT: 1
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
       changes:
@@ -36,7 +38,7 @@ build_frontend:
   script:
     - cd frontend
     - mkdir -p build
-    - docker build --tag frontend --file dockerfiles/Dockerfile .
+    - docker build --tag frontend --file dockerfiles/Dockerfile --cache-from type=local,src=/cache/frontend-build --cache-to type=local,dest=/cache/frontend-build,mode=max .
     - docker save --output build/frontend.tar frontend
   artifacts:
     paths:
@@ -52,13 +54,14 @@ test_backend:
   variables:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
+    DOCKER_BUILDKIT: 1
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
       changes:
         - backend/**/*
   script:
     - cd backend
-    - docker build --file dockerfiles/test.Dockerfile .
+    - docker build --file dockerfiles/test.Dockerfile --cache-from type=local,src=/cache/backend-test --cache-to type=local,dest=/cache/backend-test,mode=max .
 
 build_backend:
   stage: build
@@ -70,6 +73,7 @@ build_backend:
   variables:
     DOCKER_HOST: "tcp://docker:2375"
     DOCKER_TLS_CERTDIR: ""
+    DOCKER_BUILDKIT: 1
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
       changes:
@@ -77,7 +81,7 @@ build_backend:
   script:
     - cd backend
     - mkdir -p build
-    - docker build --tag backend --file dockerfiles/Dockerfile .
+    - docker build --tag backend --file dockerfiles/Dockerfile --cache-from type=local,src=/cache/backend-build --cache-to type=local,dest=/cache/backend-build,mode=max .
     - docker save --output build/backend.tar backend
   artifacts:
     paths:
