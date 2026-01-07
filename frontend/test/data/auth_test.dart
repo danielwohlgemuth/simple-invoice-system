@@ -6,7 +6,7 @@ void main() {
     test('creates LoginRequest with required fields', () {
       final request = LoginRequest(email: 'test@example.com', password: 'password123');
 
-      expect(request.email, 'test@example.com1');
+      expect(request.email, 'test@example.com');
       expect(request.password, 'password123');
     });
 
