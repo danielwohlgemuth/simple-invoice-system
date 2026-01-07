@@ -1,6 +1,5 @@
 import 'base_response.dart';
 import 'dart:convert';
-import 'package:flutter/material.dart';
 
 class Invoice {
   final String invoiceId;
