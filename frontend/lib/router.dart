@@ -6,9 +6,9 @@ import 'screens/invoice_list.dart';
 import 'screens/login.dart';
 
 Future<String?> redirect(BuildContext context, GoRouterState state) async {
-  final prefs = await SharedPreferences.getInstance();
-  final token = prefs.getString('token');
-  if (token == null && state.path != '/') {
+  final prefs = SharedPreferencesAsync();
+  final token = await prefs.getString('token');
+  if (token == null && state.uri.toString() != '/') {
     return '/';
   }
   return null;
