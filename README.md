@@ -47,9 +47,9 @@ flowchart LR
     Backend -- Connect --> MariaDB([MariaDB])
 
     subgraph GitLab [GitLab]
-    TestFrontend[Run Frontend Tests] --> BuildFrontend[Build Frontend]
+    TestFrontend[Test Frontend] --> BuildFrontend[Build Frontend]
 
-    TestBackend[Run Backend Tests] --> BuildBackend[Build Backend]
+    TestBackend[Test Backend] --> BuildBackend[Build Backend]
     end
 
     BuildFrontend -- Move image --> Frontend
@@ -58,30 +58,30 @@ flowchart LR
 
 ## Project Structure
 ```
-- backend
-  - bin: Program entry point
-  - dockerfiles: Dockerfiles for building and testing
-  - lib
-    - data: Data models
-    - endpoints: API endpoints
-    - middlewares: Request handling middlewares
-    - services: Business logic
-  - migrations: Database migrations
-  - scripts: Utility scripts
-  - test: Unit tests
+backend
+├── bin                  # Program entry point
+├── dockerfiles          # Dockerfiles for building and testing
+├── lib
+│   ├── data             # Data models
+│   ├── endpoints        # API endpoints
+│   ├── middlewares      # Request handling middlewares
+│   └── services         # External service abstraction
+├── migrations           # Database migrations
+├── scripts              # Utility scripts
+└── test                 # Unit tests
 
-- database
-  - scripts: Database scripts
+database
+└── scripts              # Database scripts
 
-- frontend
-  - dockerfiles: Dockerfiles for building and testing
-  - lib
-    - data: Data models
-    - screens: Site pages
-    - services: Business logic
-  - test: Unit tests
+frontend
+├── dockerfiles          # Dockerfiles for building and testing
+├── lib
+│   ├── data             # Data models
+│   ├── screens          # Pages
+│   └── services         # External service abstraction
+└── test                 # Unit tests
 
-- gitlab: Code storage and CI/CD pipeline
+gitlab                   # Code storage and CI/CD pipeline
 ```
 
 ### Backend
