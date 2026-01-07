@@ -79,9 +79,11 @@ frontend
 │   ├── data             # Data models
 │   ├── screens          # Pages
 │   └── services         # External service abstractions
-└── test                 # Unit tests
+├── scripts              # Utility scripts
+├── test                 # Unit tests
+└── web                  # Web files
 
-gitlab                   # Code storage and CI/CD pipeline
+gitlab                   # Code repository and CI/CD pipeline
 ```
 
 ### Backend
