@@ -2,6 +2,10 @@ stages:
   - test
   - build
 
+cache:
+  paths:
+    - cache/
+
 test_frontend:
   stage: test
   image: docker:29.1.3-cli

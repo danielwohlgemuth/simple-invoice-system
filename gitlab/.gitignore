@@ -2,3 +2,4 @@ config/
 logs/
 data/
 runner-config/
+cache/
