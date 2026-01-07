@@ -65,7 +65,7 @@ backend
 │   ├── data             # Data models
 │   ├── endpoints        # API endpoints
 │   ├── middlewares      # Request handling middlewares
-│   └── services         # External service abstraction
+│   └── services         # External service abstractions
 ├── migrations           # Database migrations
 ├── scripts              # Utility scripts
 └── test                 # Unit tests
@@ -78,7 +78,7 @@ frontend
 ├── lib
 │   ├── data             # Data models
 │   ├── screens          # Pages
-│   └── services         # External service abstraction
+│   └── services         # External service abstractions
 └── test                 # Unit tests
 
 gitlab                   # Code storage and CI/CD pipeline
