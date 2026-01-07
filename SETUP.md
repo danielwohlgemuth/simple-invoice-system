@@ -84,3 +84,29 @@ tr -d '\n' < ~/.ssh/id_ed25519.pub | pbcopy
 git remote add origin git@gitlab.example.com:root/simple-invoice-system.git
 git push --set-upstream origin --all
 ```
+
+## Run Database
+
+```bash
+./database/scripts/run-local.sh
+```
+
+Connect to the database:
+
+```bash
+./database/scripts/connect.sh
+```
+
+## Run Backend
+
+```bash
+./backend/scripts/run-local.sh
+```
+
+## Run Frontend
+
+```bash
+./frontend/scripts/run-local.sh
+```
+
+Access the frontend at http://0.0.0.0:8000/.
