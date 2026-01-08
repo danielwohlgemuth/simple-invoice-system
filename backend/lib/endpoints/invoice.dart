@@ -17,7 +17,7 @@ class InvoiceEndpoint {
     final dbService = DatabaseService();
     final conn = await dbService.connect();
     final dbResult = await conn.query(
-      'SELECT invoice_id, company_name, invoice_number, amount FROM invoice',
+      'CALL get_invoice_list()',
     );
 
     List<Invoice> invoices = [];
@@ -42,7 +42,7 @@ class InvoiceEndpoint {
     final dbService = DatabaseService();
     final conn = await dbService.connect();
     final dbResult = await conn.query(
-      'SELECT invoice_id, company_name, invoice_number, amount FROM invoice WHERE invoice_id = ?',
+      'CALL get_invoice(?)',
       [invoiceId],
     );
 
