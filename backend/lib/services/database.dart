@@ -4,11 +4,11 @@ import 'package:mysql1/mysql1.dart';
 class DatabaseService {
   Future<MySqlConnection> connect() async {
     var settings = ConnectionSettings(
-      host: 'localhost',
-      port: 3306,
-      user: 'user',
-      password: 'password',
-      db: 'invoice',
+      host: Platform.environment['DATABASE_HOST'] ?? 'localhost',
+      port: int.parse(Platform.environment['DATABASE_PORT'] ?? '3306'),
+      user: Platform.environment['DATABASE_USER'] ?? 'user',
+      password: Platform.environment['DATABASE_PASSWORD'] ?? 'password',
+      db: Platform.environment['DATABASE_NAME'] ?? 'invoice',
     );
     var conn = await MySqlConnection.connect(settings);
     return conn;
@@ -17,14 +17,14 @@ class DatabaseService {
   Future<void> runMigrations() async {
     final conn = await connect();
     final sql =
-        'CREATE TABLE IF NOT EXISTS schema_migrations ('
+        'CREATE TABLE IF NOT EXISTS schema_migration ('
         '  version VARCHAR(255) PRIMARY KEY,'
         '  applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP'
         ')';
     await conn.query(sql);
 
     final migrations = await conn.query(
-      'SELECT version FROM schema_migrations',
+      'SELECT version FROM schema_migration',
     );
     final Set<String> migrationsSet = migrations
         .map((migration) => migration['version'] as String)
@@ -47,7 +47,7 @@ class DatabaseService {
           }
 
           await ctx.query(
-            'INSERT INTO schema_migrations (version) VALUES (?)',
+            'INSERT INTO schema_migration (version) VALUES (?)',
             [version],
           );
         }

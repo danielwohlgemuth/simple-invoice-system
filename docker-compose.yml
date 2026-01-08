@@ -1,0 +1,45 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: dockerfiles/Dockerfile
+    container_name: frontend
+    restart: always
+    ports:
+      - "8000:80"
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: dockerfiles/Dockerfile
+    container_name: backend
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - database
+    environment:
+      - DATABASE_HOST=database
+      - DATABASE_PORT=3306
+      - DATABASE_NAME=invoice
+      - DATABASE_USER=user
+      - DATABASE_PASSWORD=password
+
+  database:
+    container_name: database
+    image: mariadb:12.1.2-ubi10
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      - MARIADB_ROOT_PASSWORD=root
+      - MARIADB_DATABASE=invoice
+      - MARIADB_USER=user
+      - MARIADB_PASSWORD=password
+    volumes:
+      - database_data:/var/lib/mysql
+
+volumes:
+  database_data:

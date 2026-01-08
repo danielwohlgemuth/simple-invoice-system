@@ -85,6 +85,12 @@ git remote add origin git@gitlab.example.com:root/simple-invoice-system.git
 git push --set-upstream origin --all
 ```
 
+## Run Frontend, Backend and Database together
+
+```bash
+docker compose up --build
+```
+
 ## Run Database
 
 ```bash
@@ -110,3 +116,11 @@ Connect to the database:
 ```
 
 Access the frontend at http://0.0.0.0:8000/.
+
+## Setup Data
+
+```bash
+./database/scripts/connect.sh
+
+INSERT INTO user (email, password) VALUES ('admin@example.com', 'password');
+```

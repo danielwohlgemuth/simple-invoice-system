@@ -14,8 +14,10 @@ RUN dart compile exe bin/server.dart --output build/server
 # and the pre-built AOT-runtime in the `/runtime/` directory of the base image.
 FROM scratch
 COPY --from=build /runtime/ /
-COPY --from=build /app/build/server /app/bin/
+COPY --from=build /app/build/server /app/
+COPY --from=build /app/migrations /app/migrations/
+WORKDIR /app/
 
 # Start server.
 EXPOSE 8080
-CMD ["/app/bin/server"]
+CMD ["/app/server"]
