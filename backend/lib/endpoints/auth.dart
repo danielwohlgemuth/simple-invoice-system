@@ -19,7 +19,7 @@ class AuthEndpoint {
     final dbService = DatabaseService();
     final conn = await dbService.connect();
     final dbResult = await conn.query(
-      'SELECT user_id FROM user WHERE email = ? AND password = ?',
+      'CALL authenticate_user(?, ?)',
       [loginRequest.email, loginRequest.password],
     );
 

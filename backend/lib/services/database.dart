@@ -39,9 +39,10 @@ class DatabaseService {
             migrationFile.path,
           ).readAsString();
           // Split the migration content on semicolons following by a newline or end of line into SQL statements
-          final sqls = migrationContent.split(RegExp(r';\s*\n|;\s*$'));
+          final sqls = migrationContent.split(RegExp(r';\n\n'));
           for (final sql in sqls) {
             if (sql.trim().isNotEmpty) {
+              print('Migration SQL: $sql');
               await ctx.query(sql);
             }
           }
