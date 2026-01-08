@@ -3,7 +3,6 @@ services:
     build:
       context: ./frontend
       dockerfile: dockerfiles/Dockerfile
-    container_name: frontend
     restart: always
     ports:
       - "8000:80"
@@ -14,7 +13,6 @@ services:
     build:
       context: ./backend
       dockerfile: dockerfiles/Dockerfile
-    container_name: backend
     restart: always
     ports:
       - "8080:8080"
@@ -28,7 +26,6 @@ services:
       - DATABASE_PASSWORD=password
 
   database:
-    container_name: database
     image: mariadb:12.1.2-ubi10
     restart: always
     ports:

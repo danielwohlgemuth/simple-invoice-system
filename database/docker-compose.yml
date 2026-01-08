@@ -1,6 +1,5 @@
 services:
   database:
-    container_name: database
     image: mariadb:12.1.2-ubi10
     ports:
       - "3306:3306"
@@ -9,3 +8,8 @@ services:
       - MARIADB_DATABASE=invoice
       - MARIADB_USER=user
       - MARIADB_PASSWORD=password
+    volumes:
+      - database_data:/var/lib/mysql
+
+volumes:
+  database_data:
