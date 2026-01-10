@@ -8,6 +8,7 @@ RUN dart pub get
 
 # Copy app source code (except anything in .dockerignore) and AOT compile app.
 COPY . .
+RUN mkdir -p build
 RUN dart compile exe bin/server.dart --output build/server
 
 # Build minimal serving image from AOT-compiled `/server`
