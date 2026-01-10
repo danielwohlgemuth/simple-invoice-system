@@ -4,6 +4,11 @@ import 'package:shelf_router/shelf_router.dart';
 import 'package:shelf/shelf.dart';
 
 class AuthEndpoint {
+  final DatabaseService databaseService;
+
+  AuthEndpoint({DatabaseService? databaseService})
+      : databaseService = databaseService ?? DatabaseService();
+
   Router get router {
     final router = Router();
 
@@ -16,8 +21,7 @@ class AuthEndpoint {
     final body = await request.readAsString();
     final LoginRequest loginRequest = LoginRequest.fromJsonString(body);
 
-    final dbService = DatabaseService();
-    final conn = await dbService.connect();
+    final conn = await databaseService.connect();
     final dbResult = await conn.query(
       'CALL authenticate_user(?, ?)',
       [loginRequest.email, loginRequest.password],
