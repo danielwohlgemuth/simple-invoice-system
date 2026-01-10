@@ -4,7 +4,6 @@ import 'package:mysql1/mysql1.dart';
 import 'package:shelf/shelf.dart';
 import 'package:test/test.dart';
 
-import 'package:backend/data/invoice.dart';
 import 'package:backend/endpoints/invoice.dart';
 import 'package:backend/services/database.dart';
 
