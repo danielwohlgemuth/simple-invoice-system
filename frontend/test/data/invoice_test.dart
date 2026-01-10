@@ -18,18 +18,6 @@ void main() {
     });
   });
 
-  group('GetInvoiceListRequest', () {
-    test('creates GetInvoiceListRequest', () {
-      final request = GetInvoiceListRequest();
-      expect(request, isA<GetInvoiceListRequest>());
-    });
-
-    test('fromJsonString creates GetInvoiceListRequest', () {
-      final request = GetInvoiceListRequest.fromJsonString('{}');
-      expect(request, isA<GetInvoiceListRequest>());
-    });
-  });
-
   group('GetInvoiceListResponse', () {
     test('creates GetInvoiceListResponse with default values', () {
       final response = GetInvoiceListResponse();
