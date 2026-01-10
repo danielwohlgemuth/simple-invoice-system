@@ -4,6 +4,11 @@ import 'package:shelf_router/shelf_router.dart';
 import 'package:shelf/shelf.dart';
 
 class InvoiceEndpoint {
+  final DatabaseService databaseService;
+
+  InvoiceEndpoint({DatabaseService? databaseService})
+      : databaseService = databaseService ?? DatabaseService();
+
   Router get router {
     final router = Router();
 
@@ -14,8 +19,7 @@ class InvoiceEndpoint {
   }
 
   Future<Response> getInvoiceList(Request request) async {
-    final dbService = DatabaseService();
-    final conn = await dbService.connect();
+    final conn = await databaseService.connect();
     final dbResult = await conn.query(
       'CALL get_invoice_list()',
     );
@@ -39,8 +43,7 @@ class InvoiceEndpoint {
   }
 
   Future<Response> getInvoiceDetail(Request request, String invoiceId) async {
-    final dbService = DatabaseService();
-    final conn = await dbService.connect();
+    final conn = await databaseService.connect();
     final dbResult = await conn.query(
       'CALL get_invoice(?)',
       [invoiceId],
