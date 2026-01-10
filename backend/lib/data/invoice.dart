@@ -24,14 +24,6 @@ class Invoice {
   }
 }
 
-class GetInvoiceListRequest {
-  GetInvoiceListRequest();
-
-  factory GetInvoiceListRequest.fromJsonString(String json) {
-    return GetInvoiceListRequest();
-  }
-}
-
 class GetInvoiceListResponse extends BaseResponse {
   final List<Invoice> invoices;
 
