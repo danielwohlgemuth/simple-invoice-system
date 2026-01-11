@@ -7,7 +7,7 @@ class AuthEndpoint {
   final DatabaseService databaseService;
 
   AuthEndpoint({DatabaseService? databaseService})
-      : databaseService = databaseService ?? DatabaseService();
+    : databaseService = databaseService ?? DatabaseService();
 
   Router get router {
     final router = Router();
@@ -22,10 +22,10 @@ class AuthEndpoint {
     final LoginRequest loginRequest = LoginRequest.fromJsonString(body);
 
     final conn = await databaseService.connect();
-    final dbResult = await conn.query(
-      'CALL authenticate_user(?, ?)',
-      [loginRequest.email, loginRequest.password],
-    );
+    final dbResult = await conn.query('CALL authenticate_user(?, ?)', [
+      loginRequest.email,
+      loginRequest.password,
+    ]);
 
     if (dbResult.isNotEmpty) {
       final response = LoginResponse(token: 'token', success: true);

@@ -16,7 +16,10 @@ void main() {
       });
 
       test('throws JsonException for non-JSON string', () {
-        expect(() => LoginRequest.fromJsonString('not json'), throwsA(isA<JsonException>()));
+        expect(
+          () => LoginRequest.fromJsonString('not json'),
+          throwsA(isA<JsonException>()),
+        );
       });
     });
 

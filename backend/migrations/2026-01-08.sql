@@ -1,3 +1,5 @@
+DROP PROCEDURE IF EXISTS authenticate_user;
+
 CREATE PROCEDURE authenticate_user(
     IN p_email VARCHAR(255),
     IN p_password VARCHAR(255)

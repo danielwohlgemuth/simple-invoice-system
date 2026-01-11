@@ -23,9 +23,7 @@ class DatabaseService {
         ')';
     await conn.query(sql);
 
-    final migrations = await conn.query(
-      'SELECT version FROM schema_migration',
-    );
+    final migrations = await conn.query('SELECT version FROM schema_migration');
     final Set<String> migrationsSet = migrations
         .map((migration) => migration['version'] as String)
         .toSet();
@@ -47,10 +45,9 @@ class DatabaseService {
             }
           }
 
-          await ctx.query(
-            'INSERT INTO schema_migration (version) VALUES (?)',
-            [version],
-          );
+          await ctx.query('INSERT INTO schema_migration (version) VALUES (?)', [
+            version,
+          ]);
         }
       }
     });

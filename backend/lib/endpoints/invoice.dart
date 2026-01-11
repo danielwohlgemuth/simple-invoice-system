@@ -7,7 +7,7 @@ class InvoiceEndpoint {
   final DatabaseService databaseService;
 
   InvoiceEndpoint({DatabaseService? databaseService})
-      : databaseService = databaseService ?? DatabaseService();
+    : databaseService = databaseService ?? DatabaseService();
 
   Router get router {
     final router = Router();
@@ -20,9 +20,7 @@ class InvoiceEndpoint {
 
   Future<Response> getInvoiceList(Request request) async {
     final conn = await databaseService.connect();
-    final dbResult = await conn.query(
-      'CALL get_invoice_list()',
-    );
+    final dbResult = await conn.query('CALL get_invoice_list()');
 
     List<Invoice> invoices = [];
     for (final row in dbResult) {
@@ -44,10 +42,7 @@ class InvoiceEndpoint {
 
   Future<Response> getInvoiceDetail(Request request, String invoiceId) async {
     final conn = await databaseService.connect();
-    final dbResult = await conn.query(
-      'CALL get_invoice(?)',
-      [invoiceId],
-    );
+    final dbResult = await conn.query('CALL get_invoice(?)', [invoiceId]);
 
     if (dbResult.isNotEmpty) {
       final invoice = Invoice(
