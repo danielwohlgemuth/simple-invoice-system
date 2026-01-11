@@ -85,7 +85,7 @@ test_backend:
         docker compose -f docker-compose.test.yml down
         exit 1
       fi
-    - docker run --rm --env DATABASE_HOST=test-database --env DATABASE_PORT=3306 --env DATABASE_USER=test_user --env DATABASE_PASSWORD=test_password --env DATABASE_NAME=test_invoice --network container:test-database --cache-from type=local,src=/cache/backend-test --cache-to type=local,dest=/cache/backend-test,mode=max --volume .:/app --workdir /app dart:2.19.6 test --concurrency=1 --chain-stack-traces
+    - docker run --rm --env DATABASE_HOST=test-database --env DATABASE_PORT=3306 --env DATABASE_USER=test_user --env DATABASE_PASSWORD=test_password --env DATABASE_NAME=test_invoice --network container:test-database --volume .:/app --workdir /app dart:2.19.6 test --concurrency=1 --chain-stack-traces
     - docker compose -f docker-compose.test.yml down
 
 build_backend:
