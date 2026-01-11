@@ -6,5 +6,4 @@ INSERT INTO user (email, password) VALUES
 
 -- Test invoices
 INSERT INTO invoice (invoice_id, company_name, invoice_number, amount) VALUES
-(1, 'Test Company A', '2024-001', 1500.50),
-(2, 'Test Company B', '2024-002', 2500.75);
+(1, 'Test Company A', '2024-001', 1500.50);
