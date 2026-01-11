@@ -17,6 +17,6 @@ then
     exit 1
 fi
 
-DATABASE_PORT=3307 DATABASE_USER=test_user DATABASE_PASSWORD=test_password DATABASE_NAME=test_invoice dart test test/integration/ --concurrency=1 --chain-stack-traces
+DATABASE_PORT=3307 DATABASE_USER=test_user DATABASE_PASSWORD=test_password DATABASE_NAME=test_invoice dart test --concurrency=1 --chain-stack-traces
 
 docker compose -f docker-compose.test.yml down
