@@ -11,8 +11,8 @@ class InvoiceService implements InvoiceServiceInterface {
   final String _baseUrl;
 
   InvoiceService({Client? client, String baseUrl = ''})
-      : _client = client ?? Client(),
-        _baseUrl = baseUrl;
+    : _client = client ?? Client(),
+      _baseUrl = baseUrl;
 
   @override
   Future<GetInvoiceListResponse> getInvoices() async {
@@ -28,7 +28,9 @@ class InvoiceService implements InvoiceServiceInterface {
 
   @override
   Future<GetInvoiceDetailResponse?> getInvoice(String invoiceId) async {
-    final response = await _client.get(Uri.parse('$_baseUrl/api/invoice/$invoiceId'));
+    final response = await _client.get(
+      Uri.parse('$_baseUrl/api/invoice/$invoiceId'),
+    );
     if (response.statusCode != 200) {
       return GetInvoiceDetailResponse(
         success: false,

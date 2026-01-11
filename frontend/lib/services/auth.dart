@@ -11,8 +11,8 @@ class LoginService implements LoginServiceInterface {
   final String _baseUrl;
 
   LoginService({Client? client, String baseUrl = ''})
-      : _client = client ?? Client(),
-        _baseUrl = baseUrl;
+    : _client = client ?? Client(),
+      _baseUrl = baseUrl;
 
   @override
   Future<LoginResponse> login(LoginRequest loginRequest) async {

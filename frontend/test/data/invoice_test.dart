@@ -75,7 +75,8 @@ void main() {
     });
 
     test('fromJsonString handles empty invoices array', () {
-      const json = '{"invoices": [], "success": false, "message": "No invoices"}';
+      const json =
+          '{"invoices": [], "success": false, "message": "No invoices"}';
 
       final response = GetInvoiceListResponse.fromJsonString(json);
 
@@ -138,7 +139,8 @@ void main() {
     });
 
     test('fromJsonString handles null invoice', () {
-      const json = '{"invoice": null, "success": false, "message": "Not found"}';
+      const json =
+          '{"invoice": null, "success": false, "message": "Not found"}';
 
       final response = GetInvoiceDetailResponse.fromJsonString(json);
 
