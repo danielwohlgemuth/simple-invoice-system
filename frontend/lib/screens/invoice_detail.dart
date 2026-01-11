@@ -47,20 +47,24 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
           IconButton(onPressed: _handleLogout, icon: const Icon(Icons.logout)),
         ],
       ),
-      body: Center(
-        child: isLoading
-            ? CircularProgressIndicator()
-            : Column(
-                children: [
-                  if (invoice == null)
-                    Text('Invoice not found')
-                  else ...[
-                    Text('Company: ${invoice!.companyName}'),
-                    Text('Invoice Number: ${invoice!.invoiceNumber}'),
-                    Text('Amount: ${invoice!.amount.toString()}'),
+      body: Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Center(
+          child: isLoading
+              ? CircularProgressIndicator()
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (invoice == null)
+                      Text('Invoice not found')
+                    else ...[
+                      Text('Company: ${invoice!.companyName}'),
+                      Text('Invoice Number: ${invoice!.invoiceNumber}'),
+                      Text('Amount: ${invoice!.amount.toString()}'),
+                    ],
                   ],
-                ],
-              ),
+                ),
+        ),
       ),
     );
   }
