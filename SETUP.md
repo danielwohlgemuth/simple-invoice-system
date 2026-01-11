@@ -57,6 +57,7 @@ docker exec -it gitlab-runner gitlab-runner register \
   --docker-privileged \
   --description "docker-runner"
 ```
+9. Update the runner docker image pull policy to `if-not-present`. Go to gitlab/runner-config/config.toml and add the following line `pull_policy = "if-not-present"` after `[runners.docker]`.
 
 ### Add SSH key
 
