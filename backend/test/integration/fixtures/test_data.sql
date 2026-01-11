@@ -1,8 +1,7 @@
 -- Test users for authentication
 INSERT INTO user (email, password) VALUES
 ('test@example.com', 'password123'),
-('admin@example.com', 'password123'),
-('inactive@example.com', 'password123');
+('admin@example.com', 'password123');
 
 -- Test invoices
 INSERT INTO invoice (invoice_id, company_name, invoice_number, amount) VALUES
