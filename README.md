@@ -1,23 +1,52 @@
 # Simple Invoice System
 
+A simple system that allows viewing invoices.
+
+The goal of this project is to build a system using Flutter as the frontend, Dart as the backend, MariaDB as the database, and GitLab as the CI/CD pipeline.
+
+## Screenshots
+
+### UI
+
+Login
+![Login](assets/frontend-login.png)
+
+Invoice List
+![Invoice List](assets/frontend-invoice-list.png)
+
+Invoice Detail
+![Invoice Detail](assets/frontend-invoice-detail.png)
+
+### CI/CD
+
+Pipeline Runs
+![Pipeline Runs](assets/pipeline-runs.png)
+
+Pipeline Run Detail
+![Pipeline Run Detail](assets/pipeline-run-detail.png)
+
+Pipeline Artifacts
+![Pipeline Artifacts](assets/pipeline-artifacts.png)
+
 ## Components
 - Frontend: Flutter
 - Backend: Dart + shell
 - Database: MariaDB
+- CI/CD: GitLab
 
 ## Tables
 Invoice
 - invoice id
 - company name
-- company number
-- date
+- ~~company number~~
+- ~~date~~
 - total
 
-Invoice Line Item
-- invoice line item id
-- invoice id
-- product
-- price
+~~Invoice Line Item~~
+- ~~invoice line item id~~
+- ~~invoice id~~
+- ~~product~~
+- ~~price~~
 
 User
 - user id
@@ -28,14 +57,14 @@ User
 - Login
 - List Invoices
 - Invoice Detail
-- Create Invoice
+- ~~Create Invoice~~
 
 ## API Endpoints
 - Login
 - List Invoices
 - Invoice Detail
-- Create Invoice
-- Delete Invoice
+- ~~Create Invoice~~
+- ~~Delete Invoice~~
 
 ## Deployment Diagram
 ```mermaid
