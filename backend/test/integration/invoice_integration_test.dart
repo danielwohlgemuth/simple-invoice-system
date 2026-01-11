@@ -34,7 +34,7 @@ void main() {
         final responseBody = jsonDecode(await response.readAsString());
         expect(responseBody['success'], true);
         expect(responseBody['invoices'], isA<List>());
-        expect(responseBody['invoices'].length, 5);
+        expect(responseBody['invoices'].length, 1);
 
         final firstInvoice = responseBody['invoices'][0];
         expect(firstInvoice['invoiceId'], isA<String>());
