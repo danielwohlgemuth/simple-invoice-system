@@ -5,6 +5,19 @@ import 'package:backend/services/database.dart';
 class IntegrationTestDatabaseService extends DatabaseService {
   bool _migrationsRun = false;
 
+  @override
+  Future<MySqlConnection> connect() async {
+    var settings = ConnectionSettings(
+      host: Platform.environment['DATABASE_HOST'] ?? 'localhost',
+      port: int.parse(Platform.environment['DATABASE_PORT'] ?? '3307'),
+      user: Platform.environment['DATABASE_USER'] ?? 'test_user',
+      password: Platform.environment['DATABASE_PASSWORD'] ?? 'test_password',
+      db: Platform.environment['DATABASE_NAME'] ?? 'test_invoice',
+    );
+    var conn = await MySqlConnection.connect(settings);
+    return conn;
+  }
+
   Future<void> loadTestData() async {
     final conn = await connect();
     try {
