@@ -14,6 +14,7 @@ class InvoiceEndpoint {
 
     router.get('/invoice', getInvoiceList);
     router.get('/invoice/<invoiceId>', getInvoiceDetail);
+    router.post('/invoice', createInvoice);
 
     return router;
   }
@@ -62,6 +63,29 @@ class InvoiceEndpoint {
     }
 
     final response = GetInvoiceDetailResponse(message: 'Invoice not found');
+    return Response.ok(
+      response.toString(),
+      headers: {'Content-Type': 'application/json'},
+    );
+  }
+
+  Future<Response> createInvoice(Request request) async {
+    final body = await request.readAsString();
+    final createRequest = CreateInvoiceRequest.fromJsonString(body);
+
+    final conn = await databaseService.connect();
+    final result = await conn.query(
+      'CALL create_invoice(?, ?, ?)',
+      [createRequest.companyName, createRequest.invoiceNumber, createRequest.amount],
+    );
+
+    final invoiceId = result.first['invoice_id']?.toString() ?? '';
+
+    final response = CreateInvoiceResponse(
+      invoiceId: invoiceId,
+      success: true,
+      message: 'Invoice created successfully',
+    );
     return Response.ok(
       response.toString(),
       headers: {'Content-Type': 'application/json'},
