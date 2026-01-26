@@ -6,7 +6,7 @@ CREATE PROCEDURE create_invoice(
     IN p_amount DECIMAL(10,2)
 )
 BEGIN
-    INSERT INTO invoices (company_name, invoice_number, amount)
+    INSERT INTO invoice (company_name, invoice_number, amount)
     VALUES (p_company_name, p_invoice_number, p_amount);
     SELECT LAST_INSERT_ID() as invoice_id;
 END;
