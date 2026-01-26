@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'screens/invoice_create.dart';
 import 'screens/invoice_detail.dart';
 import 'screens/invoice_list.dart';
 import 'screens/login.dart';
@@ -24,6 +25,10 @@ final GoRouter router = GoRouter(
           path: 'invoice',
           builder: (context, state) => const InvoiceListScreen(),
           routes: <RouteBase>[
+            GoRoute(
+              path: 'create',
+              builder: (context, state) => const InvoiceCreateScreen(),
+            ),
             GoRoute(
               path: ':invoiceId',
               builder: (context, state) => InvoiceDetailScreen(

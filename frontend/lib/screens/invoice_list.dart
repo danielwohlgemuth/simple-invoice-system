@@ -129,6 +129,10 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
                 if (invoices.isEmpty) const Text('No invoices found'),
               ],
             ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => context.go('/invoice/create'),
+        child: const Icon(Icons.add),
+      ),
     );
   }
 }
