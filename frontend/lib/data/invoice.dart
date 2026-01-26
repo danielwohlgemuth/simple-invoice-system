@@ -68,3 +68,42 @@ class GetInvoiceDetailResponse extends BaseResponse {
     );
   }
 }
+
+class CreateInvoiceRequest {
+  final String companyName;
+  final String invoiceNumber;
+  final double amount;
+
+  const CreateInvoiceRequest({
+    required this.companyName,
+    required this.invoiceNumber,
+    required this.amount,
+  });
+
+  String toJson() {
+    return jsonEncode({
+      'companyName': companyName,
+      'invoiceNumber': invoiceNumber,
+      'amount': amount,
+    });
+  }
+}
+
+class CreateInvoiceResponse extends BaseResponse {
+  final String? invoiceId;
+
+  CreateInvoiceResponse({
+    this.invoiceId,
+    super.success = false,
+    super.message = '',
+  });
+
+  factory CreateInvoiceResponse.fromJsonString(String json) {
+    Map<String, dynamic> jsonMap = jsonDecode(json);
+    return CreateInvoiceResponse(
+      invoiceId: jsonMap['invoiceId'] as String?,
+      success: jsonMap['success'] as bool,
+      message: jsonMap['message'] as String,
+    );
+  }
+}

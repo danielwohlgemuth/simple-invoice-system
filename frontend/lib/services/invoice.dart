@@ -4,6 +4,7 @@ import 'package:http/http.dart';
 abstract class InvoiceServiceInterface {
   Future<GetInvoiceListResponse> getInvoices();
   Future<GetInvoiceDetailResponse?> getInvoice(String invoiceId);
+  Future<CreateInvoiceResponse> createInvoice(CreateInvoiceRequest request);
 }
 
 class InvoiceService implements InvoiceServiceInterface {
@@ -38,5 +39,21 @@ class InvoiceService implements InvoiceServiceInterface {
       );
     }
     return GetInvoiceDetailResponse.fromJsonString(response.body);
+  }
+
+  @override
+  Future<CreateInvoiceResponse> createInvoice(CreateInvoiceRequest request) async {
+    final response = await _client.post(
+      Uri.parse('$_baseUrl/api/invoice'),
+      headers: {'Content-Type': 'application/json'},
+      body: request.toJson(),
+    );
+    if (response.statusCode != 200) {
+      return CreateInvoiceResponse(
+        success: false,
+        message: 'Failed to create invoice',
+      );
+    }
+    return CreateInvoiceResponse.fromJsonString(response.body);
   }
 }

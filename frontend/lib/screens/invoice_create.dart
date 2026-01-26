@@ -1,3 +1,5 @@
+import '../data/invoice.dart';
+import '../services/invoice.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -23,20 +25,30 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
     super.dispose();
   }
 
-  void _handleCreateInvoice() {
+  void _handleCreateInvoice() async {
     if (_formKey.currentState!.validate()) {
       setState(() {
         _isLoading = true;
       });
 
-      Future.delayed(const Duration(seconds: 1), () {
-        if (mounted) {
-          setState(() {
-            _isLoading = false;
-          });
-          context.go('/invoice');
+      final request = CreateInvoiceRequest(
+        companyName: _companyNameController.text,
+        invoiceNumber: _invoiceNumberController.text,
+        amount: double.parse(_amountController.text),
+      );
+
+      final invoiceService = InvoiceService();
+      final response = await invoiceService.createInvoice(request);
+
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+
+        if (response.success && response.invoiceId != null) {
+          context.go('/invoice/${response.invoiceId}');
         }
-      });
+      }
     }
   }
 
