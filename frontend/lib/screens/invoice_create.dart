@@ -1,13 +1,13 @@
 import 'dart:convert';
-import 'dart:js_interop';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:web/web.dart' as web;
 
 import '../data/invoice.dart';
+import '../data/ocr.dart';
 import '../services/invoice.dart';
+import '../services/ocr.dart';
 
 class InvoiceCreateScreen extends StatefulWidget {
   const InvoiceCreateScreen({super.key});
@@ -22,8 +22,8 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
   final _invoiceNumberController = TextEditingController();
   final _amountController = TextEditingController();
   bool _isLoading = false;
+  bool _isScanning = false;
   bool _isPreviewMode = false;
-  String? _capturedImageBase64;
 
   CameraController? _cameraController;
   List<CameraDescription>? _cameras;
@@ -99,17 +99,59 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
         final bytes = await image.readAsBytes();
         final base64String = base64Encode(bytes);
 
-        setState(() {
-          _capturedImageBase64 = base64String;
-          _isPreviewMode = false;
-        });
-
         await _cameraController?.dispose();
         setState(() {
           _isCameraInitialized = false;
+          _isPreviewMode = false;
         });
+
+        await _extractRucFromImage(base64String);
       } catch (e) {
         debugPrint('Flutter capture from preview failed: $e');
+      }
+    }
+  }
+
+  Future<void> _extractRucFromImage(String base64Image) async {
+    setState(() {
+      _isScanning = true;
+    });
+
+    try {
+      final request = ExtractRucRequest(image: base64Image);
+      final ocrService = OcrService();
+      final response = await ocrService.extractRuc(request);
+
+      if (mounted) {
+        setState(() {
+          _isScanning = false;
+        });
+
+        if (response.success && response.ruc != null) {
+          setState(() {
+            _companyNameController.text = response.ruc!;
+          });
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Failed to extract RUC: ${response.message}'),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isScanning = false;
+        });
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error extracting RUC: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
       }
     }
   }
@@ -170,9 +212,18 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
                   children: [
                     if (!_isPreviewMode) ...[
                       ElevatedButton.icon(
-                        onPressed: _startCameraPreview,
-                        icon: const Icon(Icons.camera_alt),
-                        label: const Text('Scan Invoice'),
+                        onPressed: _isScanning ? null : _startCameraPreview,
+                        icon: _isScanning
+                            ? const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Icon(Icons.camera_alt),
+                        label: Text(_isScanning ? 'Processing...' : 'Scan Invoice'),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           backgroundColor: Colors.blue,
@@ -260,33 +311,7 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
                       ),
                       const SizedBox(height: 16),
                     ],
-                    if (_capturedImageBase64 != null) ...[
-                      Container(
-                        padding: const EdgeInsets.all(8.0),
-                        decoration: BoxDecoration(
-                          color: Colors.green.shade50,
-                          border: Border.all(color: Colors.green),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.check_circle, color: Colors.green),
-                            const SizedBox(width: 8),
-                            const Text('Image captured successfully'),
-                            const Spacer(),
-                            IconButton(
-                              onPressed: () {
-                                setState(() {
-                                  _capturedImageBase64 = null;
-                                });
-                              },
-                              icon: const Icon(Icons.clear),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                    ],
+                    const SizedBox(height: 16),
                     TextFormField(
                       controller: _companyNameController,
                       decoration: const InputDecoration(
