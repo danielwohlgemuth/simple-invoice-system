@@ -53,45 +53,78 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                               0: FlexColumnWidth(1.5),
                               1: FlexColumnWidth(2),
                             },
-                        children: [
-                          TableRow(
                             children: [
-                              Padding(
-                                padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-                                child: Text('Company:'),
+                              TableRow(
+                                children: [
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 8.0,
+                                      horizontal: 16.0,
+                                    ),
+                                    child: Text('Company:'),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 8.0,
+                                      horizontal: 16.0,
+                                    ),
+                                    child: Text(
+                                      invoice!.companyName,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              Padding(
-                                padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-                                child: Text(invoice!.companyName, style: TextStyle(fontWeight: FontWeight.bold)),
+                              TableRow(
+                                children: [
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 8.0,
+                                      horizontal: 16.0,
+                                    ),
+                                    child: Text('Invoice Number:'),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 8.0,
+                                      horizontal: 16.0,
+                                    ),
+                                    child: Text(
+                                      invoice!.invoiceNumber,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              TableRow(
+                                children: [
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 8.0,
+                                      horizontal: 16.0,
+                                    ),
+                                    child: Text('Amount:'),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 8.0,
+                                      horizontal: 16.0,
+                                    ),
+                                    child: Text(
+                                      invoice!.amount.toString(),
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
-                          TableRow(
-                            children: [
-                              Padding(
-                                padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-                                child: Text('Invoice Number:'),
-                              ),
-                              Padding(
-                                padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-                                child: Text(invoice!.invoiceNumber, style: TextStyle(fontWeight: FontWeight.bold)),
-                              ),
-                            ],
-                          ),
-                          TableRow(
-                            children: [
-                              Padding(
-                                padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-                                child: Text('Amount:'),
-                              ),
-                              Padding(
-                                padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-                                child: Text(invoice!.amount.toString(), style: TextStyle(fontWeight: FontWeight.bold)),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
                         ),
                       ),
                     ],
