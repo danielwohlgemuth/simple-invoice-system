@@ -14,7 +14,6 @@ class InvoiceListScreen extends StatefulWidget {
 class _InvoiceListScreenState extends State<InvoiceListScreen> {
   List<Invoice> invoices = [];
   bool isLoading = true;
-  final int _rowsPerPage = 20;
 
   @override
   void initState() {
@@ -44,13 +43,13 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
               padding: const EdgeInsets.all(16.0),
               child: invoices.isEmpty
                   ? const Center(child: Text('No invoices found'))
-                  : Center(
+                  : Align(
+                      alignment: Alignment.topCenter,
                       child: SizedBox(
                         width: 600,
                         child: SingleChildScrollView(
                           scrollDirection: Axis.vertical,
                           child: PaginatedDataTable(
-                            rowsPerPage: _rowsPerPage,
                             columns: const <DataColumn>[
                               DataColumn(
                                 label: Text(
