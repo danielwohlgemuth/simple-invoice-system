@@ -124,5 +124,7 @@ Access the frontend at http://0.0.0.0:8000/.
 ./database/scripts/connect.sh
 
 INSERT INTO user (email, password) VALUES ('admin@example.com', 'password');
-INSERT INTO invoice (company_name, invoice_number, amount) VALUES ('ACME', '001-002-0000001', 100);
+INSERT INTO invoice (company_name, invoice_number, amount)
+SELECT 'ACME', CONCAT('001-002-', LPAD(seq, 6, '0')), 100 + seq
+FROM seq_1_to_20;
 ```
