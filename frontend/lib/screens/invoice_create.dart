@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/invoice.dart';
 import '../data/ocr.dart';
 import '../services/invoice.dart';
 import '../services/ocr.dart';
+import '../widgets/baseappbar.dart';
 
 class InvoiceCreateScreen extends StatefulWidget {
   const InvoiceCreateScreen({super.key});
@@ -192,22 +192,10 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
     }
   }
 
-  void _handleLogout() {
-    final prefs = SharedPreferencesAsync();
-    prefs.setString('token', '');
-    context.go('/');
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: const Text('Create Invoice'),
-        actions: [
-          IconButton(onPressed: _handleLogout, icon: const Icon(Icons.logout)),
-        ],
-      ),
+      appBar: const BaseAppBar(title: 'Create Invoice'),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(

@@ -1,8 +1,8 @@
 import '../data/invoice.dart';
 import '../services/invoice.dart';
+import '../widgets/baseappbar.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class InvoiceListScreen extends StatefulWidget {
   const InvoiceListScreen({super.key});
@@ -33,22 +33,10 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
     context.go('/invoice/$invoiceId');
   }
 
-  void _handleLogout() {
-    final prefs = SharedPreferencesAsync();
-    prefs.setString('token', '');
-    context.go('/');
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: const Text('Invoice List'),
-        actions: [
-          IconButton(onPressed: _handleLogout, icon: const Icon(Icons.logout)),
-        ],
-      ),
+      appBar: const BaseAppBar(title: 'Invoice List'),
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
           : Column(
