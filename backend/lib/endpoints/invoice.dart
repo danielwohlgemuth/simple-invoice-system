@@ -74,10 +74,11 @@ class InvoiceEndpoint {
     final createRequest = CreateInvoiceRequest.fromJsonString(body);
 
     final conn = await databaseService.connect();
-    final result = await conn.query(
-      'CALL create_invoice(?, ?, ?)',
-      [createRequest.companyName, createRequest.invoiceNumber, createRequest.amount],
-    );
+    final result = await conn.query('CALL create_invoice(?, ?, ?)', [
+      createRequest.companyName,
+      createRequest.invoiceNumber,
+      createRequest.amount,
+    ]);
 
     final invoiceId = result.first['invoice_id']?.toString() ?? '';
 

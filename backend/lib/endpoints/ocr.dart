@@ -22,7 +22,8 @@ class OcrEndpoint {
       final response = ExtractRucResponse(
         message: 'No image data found in request',
       );
-      return Response(400,
+      return Response(
+        400,
         body: response.toString(),
         headers: {'Content-Type': 'application/json'},
       );
@@ -34,16 +35,14 @@ class OcrEndpoint {
       final response = ExtractRucResponse(
         message: 'Failed to extract RUC from image',
       );
-      return Response(500,
+      return Response(
+        500,
         body: response.toString(),
         headers: {'Content-Type': 'application/json'},
       );
     }
 
-    final response = ExtractRucResponse(
-      ruc: ruc,
-      success: true,
-    );
+    final response = ExtractRucResponse(ruc: ruc, success: true);
 
     return Response.ok(
       response.toString(),
@@ -59,15 +58,16 @@ class OcrEndpoint {
         body: jsonEncode({
           'model': 'qwen3-vl:4b',
           'stream': false,
-          'prompt': 'Extract the company RUC from the header section of this invoice. Look specifically for R.U.C. in the top portion of the document where the company name and address are located. If no invoice is detected or no RUC could confidently be identified, return an empty string. The company RUC appears near company details. Do NOT extract the client RUC which appears lower in the document under client information. Respond using JSON',
+          'prompt':
+              'Extract the company RUC from the header section of this invoice. Look specifically for R.U.C. in the top portion of the document where the company name and address are located. If no invoice is detected or no RUC could confidently be identified, return an empty string. The company RUC appears near company details. Do NOT extract the client RUC which appears lower in the document under client information. Respond using JSON',
           'images': [imageData],
           'format': {
             'type': 'object',
             'properties': {
-              'ruc': {'type': 'string'}
+              'ruc': {'type': 'string'},
             },
-            'required': ['ruc']
-          }
+            'required': ['ruc'],
+          },
         }),
       );
 

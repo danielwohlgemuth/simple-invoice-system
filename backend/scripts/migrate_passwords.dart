@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 import 'dart:io';
 import 'package:mysql1/mysql1.dart';
 import 'package:cryptography/cryptography.dart';
@@ -30,7 +31,9 @@ class PasswordMigrationScript {
       nonce: [],
     );
     final encryptedPassword = await newSecretKey.extractBytes();
-    final encryptedPasswordHex = encryptedPassword.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+    final encryptedPasswordHex = encryptedPassword
+        .map((b) => b.toRadixString(16).padLeft(2, '0'))
+        .join();
 
     return encryptedPasswordHex;
   }
@@ -42,7 +45,7 @@ class PasswordMigrationScript {
 
     try {
       final results = await conn.query(
-        'SELECT user_id, password FROM user WHERE password IS NOT NULL'
+        'SELECT user_id, password FROM user WHERE password IS NOT NULL',
       );
 
       if (results.isEmpty) {
@@ -50,7 +53,9 @@ class PasswordMigrationScript {
         return;
       }
 
-      print('Found ${results.length} users with plain text passwords to migrate.');
+      print(
+        'Found ${results.length} users with plain text passwords to migrate.',
+      );
 
       await conn.transaction((ctx) async {
         for (final row in results) {
@@ -61,7 +66,7 @@ class PasswordMigrationScript {
 
           await ctx.query(
             'UPDATE user SET encrypted_password = ?, password = NULL WHERE user_id = ?',
-            [encryptedPassword, userId]
+            [encryptedPassword, userId],
           );
 
           print('Migrated password for user ID: $userId');
@@ -69,7 +74,6 @@ class PasswordMigrationScript {
       });
 
       print('Password migration completed successfully.');
-
     } catch (e) {
       print('Error during migration: $e');
       rethrow;

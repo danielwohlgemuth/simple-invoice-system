@@ -36,7 +36,9 @@ class AuthEndpoint {
       nonce: [],
     );
     final encryptedPassword = await newSecretKey.extractBytes();
-    final encryptedPasswordHex = encryptedPassword.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+    final encryptedPasswordHex = encryptedPassword
+        .map((b) => b.toRadixString(16).padLeft(2, '0'))
+        .join();
 
     final conn = await databaseService.connect();
     final dbResult = await conn.query('CALL signup_user(?, ?)', [
@@ -76,12 +78,13 @@ class AuthEndpoint {
       nonce: [],
     );
     final encryptedPassword = await newSecretKey.extractBytes();
-    final encryptedPasswordHex = encryptedPassword.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+    final encryptedPasswordHex = encryptedPassword
+        .map((b) => b.toRadixString(16).padLeft(2, '0'))
+        .join();
 
     final conn = await databaseService.connect();
-    final dbResult = await conn.query('CALL authenticate_user(?, ?, ?)', [
+    final dbResult = await conn.query('CALL authenticate_user(?, ?)', [
       loginRequest.email,
-      loginRequest.password,
       encryptedPasswordHex,
     ]);
 
