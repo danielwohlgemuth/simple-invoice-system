@@ -15,8 +15,32 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _loginService = LoginService();
+  final _signupService = SignupService();
 
   bool isLoading = false;
+
+  Future<void> _handleSignup() async {
+    if (isLoading) return;
+    final email = _emailController.text;
+    final password = _passwordController.text;
+
+    setState(() {
+      isLoading = true;
+    });
+
+    final signupRequest = SignupRequest(email: email, password: password);
+    final signupResponse = await _signupService.signup(signupRequest);
+
+    if (signupResponse.success && mounted) {
+      final prefs = SharedPreferencesAsync();
+      prefs.setString('token', signupResponse.token);
+      context.go('/invoice');
+    }
+
+    setState(() {
+      isLoading = false;
+    });
+  }
 
   Future<void> _handleLogin() async {
     if (isLoading) return;
@@ -72,15 +96,34 @@ class _LoginScreenState extends State<LoginScreen> {
                 obscureText: true,
                 onSubmitted: (_) => _handleLogin(),
               ),
-              ElevatedButton(
-                onPressed: isLoading ? null : _handleLogin,
-                child: isLoading
-                    ? SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(),
-                      )
-                    : const Text('Login'),
+              Row(
+                children: [
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: isLoading ? null : _handleLogin,
+                      child: isLoading
+                          ? SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(),
+                            )
+                          : const Text('Login'),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: isLoading ? null : _handleSignup,
+                      child: isLoading
+                          ? SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(),
+                            )
+                          : const Text('Sign Up'),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

@@ -2,6 +2,34 @@ import '../data/auth.dart';
 import 'dart:convert';
 import 'package:http/http.dart';
 
+abstract class SignupServiceInterface {
+  Future<SignupResponse> signup(SignupRequest signupRequest);
+}
+
+class SignupService implements SignupServiceInterface {
+  final Client _client;
+  final String _baseUrl;
+
+  SignupService({Client? client, String baseUrl = ''})
+    : _client = client ?? Client(),
+      _baseUrl = baseUrl;
+
+  @override
+  Future<SignupResponse> signup(SignupRequest signupRequest) async {
+    final response = await _client.post(
+      Uri.parse('$_baseUrl/api/signup'),
+      body: jsonEncode({
+        'email': signupRequest.email,
+        'password': signupRequest.password,
+      }),
+    );
+    if (response.statusCode != 200) {
+      return SignupResponse(success: false, message: 'Failed to signup');
+    }
+    return SignupResponse.fromJsonString(response.body);
+  }
+}
+
 abstract class LoginServiceInterface {
   Future<LoginResponse> login(LoginRequest loginRequest);
 }
