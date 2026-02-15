@@ -19,6 +19,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool isLoading = false;
 
   Future<void> _handleLogin() async {
+    if (isLoading) return;
     final email = _emailController.text;
     final password = _passwordController.text;
 
@@ -60,6 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   border: OutlineInputBorder(),
                   labelText: 'Email',
                 ),
+                onSubmitted: (_) => _handleLogin(),
               ),
               TextField(
                 controller: _passwordController,
@@ -68,6 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   labelText: 'Password',
                 ),
                 obscureText: true,
+                onSubmitted: (_) => _handleLogin(),
               ),
               ElevatedButton(
                 onPressed: isLoading ? null : _handleLogin,
