@@ -51,19 +51,20 @@ Invoice
 User
 - user id
 - email
-- password
+- encrypted password
 
 ## Screens
 - Login
 - List Invoices
 - Invoice Detail
-- ~~Create Invoice~~
+- Create Invoice
 
 ## API Endpoints
 - Login
+- Signup
 - List Invoices
 - Invoice Detail
-- ~~Create Invoice~~
+- Create Invoice
 - ~~Delete Invoice~~
 
 ## Deployment Diagram
@@ -107,7 +108,8 @@ frontend
 ├── lib
 │   ├── data             # Data models
 │   ├── screens          # Pages
-│   └── services         # External service abstractions
+│   ├── services         # External service abstractions
+│   └── widgets          # UI components
 ├── scripts              # Utility scripts
 ├── test                 # Unit tests
 └── web                  # Web files
@@ -150,22 +152,35 @@ flowchart LR
     login[lib/screens/login.dart]
     invoice_list[lib/screens/invoice_list.dart]
     invoice_detail[lib/screens/invoice_detail.dart]
+    invoice_create[lib/screens/invoice_create.dart]
     auth_service[lib/services/auth_service.dart]
     invoice_service[lib/services/invoice_service.dart]
     auth_data[lib/data/auth.dart]
     invoice_data[lib/data/invoice.dart]
     base_response[lib/data/base_response.dart]
+    baseappbar[lib/widgets/baseappbar.dart]
+    snackbar_utils[lib/widgets/snackbar_utils.dart]
 
     main --> router
     router --> login
     router --> invoice_list
     router --> invoice_detail
+    router --> invoice_create
     login --> auth_data
     login --> auth_service
+    login --> snackbar_utils
     invoice_list --> invoice_data
     invoice_list --> invoice_service
+    invoice_list --> baseappbar
+    invoice_list --> snackbar_utils
     invoice_detail --> invoice_data
     invoice_detail --> invoice_service
+    invoice_detail --> baseappbar
+    invoice_detail --> snackbar_utils
+    invoice_create --> invoice_data
+    invoice_create --> invoice_service
+    invoice_create --> baseappbar
+    invoice_create --> snackbar_utils
     auth_service --> auth_data
     invoice_service --> invoice_data
     auth_data --> base_response
