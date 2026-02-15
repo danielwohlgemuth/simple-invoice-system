@@ -1,5 +1,6 @@
 import '../data/invoice.dart';
 import 'package:http/http.dart';
+import 'dart:convert';
 
 abstract class InvoiceServiceInterface {
   Future<GetInvoiceListResponse> getInvoices();
@@ -19,23 +20,25 @@ class InvoiceService implements InvoiceServiceInterface {
   Future<GetInvoiceListResponse> getInvoices() async {
     final response = await _client.get(Uri.parse('$_baseUrl/api/invoice'));
     if (response.statusCode != 200) {
+      final errorData = jsonDecode(response.body);
       return GetInvoiceListResponse(
         success: false,
-        message: 'Failed to fetch invoices',
+        message: errorData['message'] ?? 'Failed to fetch invoices',
       );
     }
     return GetInvoiceListResponse.fromJsonString(response.body);
   }
 
   @override
-  Future<GetInvoiceDetailResponse?> getInvoice(String invoiceId) async {
+  Future<GetInvoiceDetailResponse> getInvoice(String invoiceId) async {
     final response = await _client.get(
       Uri.parse('$_baseUrl/api/invoice/$invoiceId'),
     );
     if (response.statusCode != 200) {
+      final errorData = jsonDecode(response.body);
       return GetInvoiceDetailResponse(
         success: false,
-        message: 'Failed to fetch invoice',
+        message: errorData['message'] ?? 'Failed to fetch invoice',
       );
     }
     return GetInvoiceDetailResponse.fromJsonString(response.body);
@@ -51,9 +54,10 @@ class InvoiceService implements InvoiceServiceInterface {
       body: request.toJson(),
     );
     if (response.statusCode != 200) {
+      final errorData = jsonDecode(response.body);
       return CreateInvoiceResponse(
         success: false,
-        message: 'Failed to create invoice',
+        message: errorData['message'] ?? 'Failed to create invoice',
       );
     }
     return CreateInvoiceResponse.fromJsonString(response.body);

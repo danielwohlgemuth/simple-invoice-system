@@ -1,5 +1,6 @@
 import '../data/auth.dart';
 import '../services/auth.dart';
+import '../widgets/snackbar_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -35,6 +36,8 @@ class _LoginScreenState extends State<LoginScreen> {
       final prefs = SharedPreferencesAsync();
       prefs.setString('token', signupResponse.token);
       context.go('/invoice');
+    } else if (!signupResponse.success && mounted) {
+      SnackbarUtils.showError(context, signupResponse.message);
     }
 
     setState(() {
@@ -58,6 +61,8 @@ class _LoginScreenState extends State<LoginScreen> {
       final prefs = SharedPreferencesAsync();
       prefs.setString('token', loginResponse.token);
       context.go('/invoice');
+    } else if (!loginResponse.success && mounted) {
+      SnackbarUtils.showError(context, loginResponse.message);
     }
 
     setState(() {

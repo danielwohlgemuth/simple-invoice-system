@@ -1,6 +1,8 @@
 import '../data/invoice.dart';
 import '../services/invoice.dart';
 import '../widgets/baseappbar.dart';
+import '../widgets/snackbar_utils.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,11 +24,16 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
   }
 
   Future<void> _loadInvoices() async {
-    final loadedInvoices = await InvoiceService().getInvoices();
-    setState(() {
-      invoices = loadedInvoices.invoices;
-      isLoading = false;
-    });
+    final invoicesResponse = await InvoiceService().getInvoices();
+
+    if (invoicesResponse.success && mounted) {
+      setState(() {
+        invoices = invoicesResponse.invoices;
+        isLoading = false;
+      });
+    } else if (!invoicesResponse.success && mounted) {
+      SnackbarUtils.showError(context, invoicesResponse.message);
+    }
   }
 
   void _handleViewDetail(String invoiceId) {

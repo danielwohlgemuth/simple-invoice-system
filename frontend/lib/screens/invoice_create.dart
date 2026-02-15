@@ -8,6 +8,7 @@ import '../data/invoice.dart';
 import '../data/ocr.dart';
 import '../services/invoice.dart';
 import '../services/ocr.dart';
+import '../widgets/snackbar_utils.dart';
 import '../widgets/baseappbar.dart';
 
 class InvoiceCreateScreen extends StatefulWidget {
@@ -133,11 +134,9 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
             _companyNameController.text = response.ruc!;
           });
         } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Failed to extract RUC: ${response.message}'),
-              backgroundColor: Colors.red,
-            ),
+          SnackbarUtils.showError(
+            context,
+            'Failed to extract RUC: ${response.message}',
           );
         }
       }
@@ -147,12 +146,7 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
           _isScanning = false;
         });
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error extracting RUC: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        SnackbarUtils.showError(context, 'Error extracting RUC: $e');
       }
     }
   }

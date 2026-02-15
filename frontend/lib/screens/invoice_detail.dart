@@ -1,6 +1,7 @@
 import '../data/invoice.dart';
 import '../services/invoice.dart';
 import '../widgets/baseappbar.dart';
+import '../widgets/snackbar_utils.dart';
 import 'package:flutter/material.dart';
 
 class InvoiceDetailScreen extends StatefulWidget {
@@ -23,11 +24,16 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   }
 
   Future<void> _loadInvoices() async {
-    final loadedInvoice = await InvoiceService().getInvoice(widget.invoiceId);
-    setState(() {
-      invoice = loadedInvoice?.invoice;
-      isLoading = false;
-    });
+    final invoiceResponse = await InvoiceService().getInvoice(widget.invoiceId);
+
+    if (invoiceResponse.success && mounted) {
+      setState(() {
+        invoice = invoiceResponse.invoice;
+        isLoading = false;
+      });
+    } else if (!invoiceResponse.success && mounted) {
+      SnackbarUtils.showError(context, invoiceResponse.message);
+    }
   }
 
   @override

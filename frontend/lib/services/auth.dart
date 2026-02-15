@@ -24,7 +24,11 @@ class SignupService implements SignupServiceInterface {
       }),
     );
     if (response.statusCode != 200) {
-      return SignupResponse(success: false, message: 'Failed to signup');
+      final errorData = jsonDecode(response.body);
+      return SignupResponse(
+        success: false,
+        message: errorData['message'] ?? 'Signup failed',
+      );
     }
     return SignupResponse.fromJsonString(response.body);
   }
@@ -52,7 +56,11 @@ class LoginService implements LoginServiceInterface {
       }),
     );
     if (response.statusCode != 200) {
-      return LoginResponse(success: false, message: 'Failed to login');
+      final errorData = jsonDecode(response.body);
+      return LoginResponse(
+        success: false,
+        message: errorData['message'] ?? 'Login failed',
+      );
     }
     return LoginResponse.fromJsonString(response.body);
   }

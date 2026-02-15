@@ -1,5 +1,6 @@
 import '../data/ocr.dart';
 import 'package:http/http.dart';
+import 'dart:convert';
 
 abstract class OcrServiceInterface {
   Future<ExtractRucResponse> extractRuc(ExtractRucRequest request);
@@ -21,9 +22,10 @@ class OcrService implements OcrServiceInterface {
       body: request.toJson(),
     );
     if (response.statusCode != 200) {
+      final errorData = jsonDecode(response.body);
       return ExtractRucResponse(
         success: false,
-        message: 'Failed to extract RUC',
+        message: errorData['message'] ?? 'Failed to extract RUC',
       );
     }
     return ExtractRucResponse.fromJsonString(response.body);
