@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/invoice.dart';
 import '../data/ocr.dart';
@@ -191,12 +192,21 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
     }
   }
 
+  void _handleLogout() {
+    final prefs = SharedPreferencesAsync();
+    prefs.setString('token', '');
+    context.go('/');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Create Invoice'),
+        actions: [
+          IconButton(onPressed: _handleLogout, icon: const Icon(Icons.logout)),
+        ],
       ),
       body: Align(
         alignment: Alignment.topCenter,
