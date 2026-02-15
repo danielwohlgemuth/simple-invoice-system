@@ -19,19 +19,20 @@ final GoRouter router = GoRouter(
   routes: <RouteBase>[
     GoRoute(
       path: '/',
-      builder: (context, state) => const LoginScreen(),
+      builder: (context, state) => LoginScreen(key: UniqueKey()),
       routes: <RouteBase>[
         GoRoute(
           path: 'invoice',
-          builder: (context, state) => const InvoiceListScreen(),
+          builder: (context, state) => InvoiceListScreen(key: UniqueKey()),
           routes: <RouteBase>[
             GoRoute(
               path: 'create',
-              builder: (context, state) => const InvoiceCreateScreen(),
+              builder: (context, state) => InvoiceCreateScreen(key: UniqueKey()),
             ),
             GoRoute(
               path: ':invoiceId',
               builder: (context, state) => InvoiceDetailScreen(
+                key: UniqueKey(),
                 invoiceId: state.pathParameters['invoiceId']!,
               ),
             ),
