@@ -35,7 +35,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
     return Scaffold(
       appBar: BaseAppBar(title: 'Invoice Detail'),
       body: Padding(
-        padding: const EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.only(top: 32),
         child: Center(
           child: isLoading
               ? CircularProgressIndicator()

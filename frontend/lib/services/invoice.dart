@@ -42,7 +42,9 @@ class InvoiceService implements InvoiceServiceInterface {
   }
 
   @override
-  Future<CreateInvoiceResponse> createInvoice(CreateInvoiceRequest request) async {
+  Future<CreateInvoiceResponse> createInvoice(
+    CreateInvoiceRequest request,
+  ) async {
     final response = await _client.post(
       Uri.parse('$_baseUrl/api/invoice'),
       headers: {'Content-Type': 'application/json'},

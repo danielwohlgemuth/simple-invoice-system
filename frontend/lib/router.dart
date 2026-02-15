@@ -27,7 +27,8 @@ final GoRouter router = GoRouter(
           routes: <RouteBase>[
             GoRoute(
               path: 'create',
-              builder: (context, state) => InvoiceCreateScreen(key: UniqueKey()),
+              builder: (context, state) =>
+                  InvoiceCreateScreen(key: UniqueKey()),
             ),
             GoRoute(
               path: ':invoiceId',

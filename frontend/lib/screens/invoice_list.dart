@@ -39,83 +39,88 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
       appBar: const BaseAppBar(title: 'Invoice List'),
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
-          : Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    DataTable(
-                      columns: const <DataColumn>[
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              'Company',
-                              style: TextStyle(fontWeight: FontWeight.bold),
+          : Padding(
+              padding: const EdgeInsets.only(top: 16.0),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      DataTable(
+                        columns: const <DataColumn>[
+                          DataColumn(
+                            label: Expanded(
+                              child: Text(
+                                'Company',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
                             ),
                           ),
-                        ),
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              'Invoice Number',
-                              style: TextStyle(fontWeight: FontWeight.bold),
+                          DataColumn(
+                            label: Expanded(
+                              child: Text(
+                                'Invoice Number',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
                             ),
                           ),
-                        ),
-                        DataColumn(
-                          label: Expanded(
-                            child: Text(
-                              'Amount',
-                              style: TextStyle(fontWeight: FontWeight.bold),
+                          DataColumn(
+                            label: Expanded(
+                              child: Text(
+                                'Amount',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
                             ),
                           ),
-                        ),
-                        DataColumn(
-                          label: Expanded(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  'Detail',
-                                  style: TextStyle(fontWeight: FontWeight.bold),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                      rows: invoices
-                          .map(
-                            (invoice) => DataRow(
-                              cells: <DataCell>[
-                                DataCell(Text(invoice.companyName)),
-                                DataCell(Text(invoice.invoiceNumber)),
-                                DataCell(Text(invoice.amount.toString())),
-                                DataCell(
-                                  ElevatedButton(
-                                    onPressed: isLoading
-                                        ? null
-                                        : () {
-                                            _handleViewDetail(
-                                              invoice.invoiceId,
-                                            );
-                                          },
-                                    child: const Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [Text('View')],
+                          DataColumn(
+                            label: Expanded(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    'Detail',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          )
-                          .toList(),
-                    ),
-                  ],
-                ),
-                if (invoices.isEmpty) const Text('No invoices found'),
-              ],
+                          ),
+                        ],
+                        rows: invoices
+                            .map(
+                              (invoice) => DataRow(
+                                cells: <DataCell>[
+                                  DataCell(Text(invoice.companyName)),
+                                  DataCell(Text(invoice.invoiceNumber)),
+                                  DataCell(Text(invoice.amount.toString())),
+                                  DataCell(
+                                    ElevatedButton(
+                                      onPressed: isLoading
+                                          ? null
+                                          : () {
+                                              _handleViewDetail(
+                                                invoice.invoiceId,
+                                              );
+                                            },
+                                      child: const Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [Text('View')],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                            .toList(),
+                      ),
+                    ],
+                  ),
+                  if (invoices.isEmpty) const Text('No invoices found'),
+                ],
+              ),
             ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.go('/invoice/create'),

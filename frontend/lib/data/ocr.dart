@@ -8,20 +8,14 @@ class ExtractRucRequest {
   ExtractRucRequest({required this.image});
 
   String toJson() {
-    return jsonEncode({
-      'image': image,
-    });
+    return jsonEncode({'image': image});
   }
 }
 
 class ExtractRucResponse extends BaseResponse {
   final String? ruc;
 
-  ExtractRucResponse({
-    this.ruc,
-    super.success = false,
-    super.message = '',
-  });
+  ExtractRucResponse({this.ruc, super.success = false, super.message = ''});
 
   factory ExtractRucResponse.fromJsonString(String json) {
     try {

@@ -196,12 +196,12 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const BaseAppBar(title: 'Create Invoice'),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 400),
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
+      body: Padding(
+        padding: const EdgeInsets.only(top: 32.0),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 400),
             child: Form(
               key: _formKey,
               child: SingleChildScrollView(
@@ -221,7 +221,9 @@ class _InvoiceCreateScreenState extends State<InvoiceCreateScreen> {
                                 ),
                               )
                             : const Icon(Icons.camera_alt),
-                        label: Text(_isScanning ? 'Processing...' : 'Scan Invoice'),
+                        label: Text(
+                          _isScanning ? 'Processing...' : 'Scan Invoice',
+                        ),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           backgroundColor: Colors.blue,
